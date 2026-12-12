@@ -1,0 +1,54 @@
+{
+  "caught": [
+    "swap",
+    "mix",
+    "erase",
+    "Repeated",
+    "Missing"
+  ],
+  "frames": [
+    {
+      "frame": 1,
+      "ids": [
+        17,
+        42
+      ],
+      "input_counts": [
+        4,
+        9
+      ],
+      "tubes": [
+        {
+          "key": 17,
+          "vertices": 128
+        },
+        {
+          "key": 42,
+          "vertices": 128
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "ids": [
+        42,
+        17
+      ],
+      "input_counts": [
+        5,
+        11
+      ],
+      "tubes": [
+        {
+          "key": 17,
+          "vertices": 128
+        },
+        {
+          "key": 42,
+          "vertices": 128
+        }
+      ]
+    }
+  ],
+  "version": "5.2.1 LTS"
+}
