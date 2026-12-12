@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Sale ID check · TraceCraft</title>
+<style>
+:root{--ink:#163733;--sub:#506461;--paper:#f6f6f1;--line:#d5ded9;--deep:#124a41;--bad:#903f18}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:984px;padding:26px 28px 50px;margin:auto}
+header,nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header{border-bottom:1px solid #bacbc3;padding-bottom:16px;color:var(--deep)}
+.brand{font-weight:800;letter-spacing:.08em;font-size:14px}
+.brand:before{content:"";display:inline-block;width:12px;height:12px;background:var(--deep);margin-right:9px;transform:rotate(45deg)}
+header span:last-child{font-size:13px}
+h1{font:normal clamp(34px,5.5vw,54px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:29px 0 12px}
+p{margin:7px 0 16px;color:var(--sub);max-width:78ch}
+h2{font-size:19px;margin:0}
+button,select,input{font:inherit;color:inherit;max-width:100%}
+button,select,::file-selector-button{cursor:pointer;border-radius:7px;border:1px solid #a8beb6;background:white;padding:9px 13px;font:600 14px system-ui;color:var(--deep)}
+button:hover,::file-selector-button:hover{background:#ecf4ef}
+button.primary{background:var(--deep);color:white;border-color:var(--deep)}
+button.primary:hover{background:#146957}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ad6914;outline-offset:3px}
+details,article{border:1px solid var(--line);background:white;border-radius:12px;margin-top:19px;padding:18px 21px}
+summary{font-weight:650;cursor:pointer}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 12px}
+input,select{display:block;width:100%;margin-top:6px}
+#err{color:var(--bad);font-weight:600}
+#err:empty, [hidden]{display:none}
+small,footer{color:var(--sub);font-size:13px}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.metric{background:#f0f5f1;border-radius:8px;padding:13px}
+.metric.alert{background:#fff0e3;color:var(--bad)}
+b.num{display:block;font-size:32px;line-height:1.2;font-variant-numeric:tabular-nums}
+.metric span{font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:11px 7px;overflow-wrap:anywhere}
+td:first-child{font:13px ui-monospace,monospace;white-space:pre-wrap}
+th{color:var(--sub);font-weight:650}
+th:nth-child(2),th:nth-child(3){width:17%}
+td:last-child{font-weight:600;color:var(--deep)}
+tr.issue td:last-child{color:var(--bad)}
+#scope{font-size:13px;background:#f2f0e0;padding:5px 10px;border-radius:5px}
+footer{margin-top:18px}
+@media(max-width:600px){main{padding:20px 14px}.cols{grid-template-columns:1fr;gap:4px}#cards{grid-template-columns:1fr 1fr}article,details{padding:14px}td,th{padding:10px 3px;font-size:13px}th:nth-child(2),th:nth-child(3){width:19%}td:first-child{font-size:12px}nav{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">TRACECRAFT</span><span>Offline tool &nbsp; / &nbsp; No uploads</span></header>
+<h1>Did every sale reach your table?</h1>
+<p>Each sale should appear exactly once. Check the IDs in two exports from the same store and period. Equal row counts can hide a missing sale.</p>
+<nav aria-label="Demo data">
+<button id="badDemo" class="primary">Try a broken import</button>
+<button id="goodDemo">Try a clean import</button>
+</nav>
+<details id="picker">
+<summary>Compare two CSV files on this device</summary>
+<p>Use UTF-8, comma-separated files with a header. Keep IDs as text. An ID column alone is enough. Each file is limited to 2 MB and 10,000 rows.</p>
+<div class="cols">
+<div><label>Sales export<input id="saleFile" type="file" accept=".csv,text/csv"></label>
+<label>Sale ID column in sales<select id="saleId" disabled><option>Choose the export first</option></select></label></div>
+<div><label>Table export<input id="tableFile" type="file" accept=".csv,text/csv"></label>
+<label>Sale ID column in table<select id="tableId" disabled><option>Choose the export first</option></select></label></div>
+</div>
+<nav><button id="compare" class="primary">Compare IDs</button><button id="clear">Clear files</button></nav>
+<p id="err" role="alert"></p>
+</details>
+<article id="report" aria-live="polite">
+<div class="bar"><h2 id="title"></h2><span id="scope"></span></div>
+<div id="cards"></div>
+<p id="explain"></p>
+<table><thead><tr><th>Sale ID</th><th>Sales</th><th>Table</th><th>Finding</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="more"></p>
+</article>
+<footer>Compares exact, case-sensitive IDs in memory. It never changes the files. It cannot check amounts, missing records outside the exports or the live connection. Demo data is fictional.</footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const files = {sale:null, table:null};
+const version = {sale:0, table:0};
+
+function parse(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], field = '', quoted = false, ended = false;
+  function endField() {
+    if (row.length >= 128) throw Error('Keep at most 128 columns.');
+    row.push(field);
+    field = '';
+    ended = false;
+  }
+  function endRow() {
+    endField();
+    if (rows.length && row.length !== rows[0].length) throw Error('Uneven columns at record ' + (rows.length + 1) + '.');
+    rows.push(row);
+    if (rows.length > 10001) throw Error('Keep at most 10,000 data rows.');
+    row = [];
+  }
+  for (let i=0; i<text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') field += c;
+      else if (text[i+1] === '"') { field += '"'; i++; }
+      else { quoted = false; ended = true; }
+    } else if (c === ',') endField();
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i+1] === '\n') i++;
+      endRow();
+    } else if (ended) throw Error('Unexpected text after a quoted field.');
+    else if (c === '"') {
+      if (field.length) throw Error('Unexpected quote inside a field.');
+      quoted = true;
+    } else field += c;
+  }
+  if (quoted) throw Error('Unclosed quoted field.');
+  if (field.length || ended || row.length) endRow();
+  if (!rows.length || rows[0].some(h=>!h.trim()) || rows[0].some(h=>h.length>200)) throw Error('Use a short, nonempty header for each column.');
+  if (rows[0].length === 1 && /[;\t]/.test(rows[0][0])) throw Error('Use commas between fields.');
+  return rows;
+}
+function counts(data, index, name) {
+  if (!data || !Number.isInteger(index) || index<0 || index>=data[0].length) throw Error('Choose both files and both ID columns.');
+  const out = new Map();
+  for (let i=1; i<data.length; i++) {
+    const id = data[i][index];
+    if (!id || id!==id.trim() || id.length>150 || /[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/u.test(id))
+      throw Error(name+' has an invalid or blank ID at record '+(i+1)+'. Check the column and surrounding spaces.');
+    out.set(id,(out.get(id)||0)+1);
+  }
+  return out;
+}
+function render(a, b, demo) {
+  if (a.size===0 && b.size===0) throw Error('Both exports are empty. Choose a period with at least one sale.');
+  const items = [];
+  const total = [0,0,0,0];
+  for (const id of new Set([...a.keys(),...b.keys()])) {
+    const x=a.get(id)||0, y=b.get(id)||0;
+    const flags=[];
+    if (x===0) flags.push('Table only');
+    if (y===0) flags.push('Missing from table');
+    if (x>1) flags.push('Repeated in sales');
+    if (y>1) flags.push('Repeated in table');
+    if (!flags.length) total[0]++;
+    if (!y) total[1]++;
+    if (x>1 || y>1) total[2]++;
+    if (!x) total[3]++;
+    items.push({id,x,y,flag:flags.join(' · ')});
+  }
+  items.sort((x,y)=>Number(!x.flag)-Number(!y.flag));
+  const issues=items.length-total[0];
+  el('scope').textContent=demo?'Fictional example':'Your local files';
+  el('title').textContent=issues?issues+(issues===1?' ID needs review':' IDs need review'):'Every ID appears once on each side';
+  el('cards').replaceChildren();
+  ['One to one','Missing in table','Repeated IDs','Table only'].forEach((label,i)=>{
+    const card=document.createElement('div'), n=document.createElement('b'), span=document.createElement('span');
+    card.className='metric'+(i && total[i]?' alert':'');
+    n.className='num'; n.textContent=String(total[i]); span.textContent=label;
+    card.append(n,span); el('cards').append(card);
+  });
+  el('explain').textContent=demo && issues?'Both exports contain three rows. DEMO-002 is missing and DEMO-003 appears twice in the table.':
+    issues?'Check the flagged IDs against the store before fixing any rows. An ID can have several findings.':'The sale IDs match. Check the fields on a sample sale before accepting the import.';
+  el('rows').replaceChildren();
+  for (const item of items.slice(0,100)) {
+    const tr=document.createElement('tr');
+    if (item.flag) tr.className='issue';
+    for (const value of [item.id,item.x,item.y,item.flag||'Matched']) {
+      const td=document.createElement('td'); td.textContent=String(value); tr.append(td);
+    }
+    el('rows').append(tr);
+  }
+  el('more').textContent=items.length>100?'Showing the first 100 of '+items.length+' IDs, flagged IDs first. Counts include every ID.':'';
+  el('report').hidden=false;
+}
+function invalidate() {
+  el('report').hidden=true;
+  for(const id of ['cards','rows','title','scope','explain','more','err']) el(id).replaceChildren();
+}
+function reset() {
+  invalidate();
+  for (const k of Object.keys(files)) {
+    version[k]++;
+    files[k]=null;
+    el(k+'File').value='';
+    el(k+'Id').disabled=true;
+    el(k+'Id').replaceChildren(new Option('Choose the export first',''));
+  }
+}
+function demo(broken) {
+  reset();
+  const original = new Map([['DEMO-001',1],['DEMO-002',1],['DEMO-003',1]]);
+  render(original,broken?new Map([['DEMO-001',1],['DEMO-003',2]]):original,true);
+}
+for (const k of Object.keys(files)) {
+  const select=el(k+'Id');
+  select.addEventListener('change',invalidate);
+  el(k+'File').addEventListener('change',async e=>{
+    invalidate();
+    const request=++version[k], file=e.target.files[0];
+    files[k]=null; select.disabled=true;
+    select.replaceChildren(new Option('Choose the export first',''));
+    if (!file) return;
+    try {
+      if(file.size>2000000) throw Error('File exceeds 2 MB.');
+      const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      if (version[k]!==request) return;
+      const rows=parse(text);
+      const choices=rows[0].map((v,i)=>new Option((i+1)+' · '+v,String(i)));
+      select.replaceChildren(new Option('Select a column',''),...choices);
+      const indices=rows[0].flatMap((v,i)=>/^sale[ _-]?id$/i.test(v.trim())?[i]:[]);
+      if(indices.length===1) select.value=String(indices[0]);
+      select.disabled=false; files[k]=rows;
+    } catch(e) {
+      if(version[k]===request) el('err').textContent=(k==='sale'?'Sales file. ':'Table file. ')+e.message;
+    }
+  });
+}
+function read(k) {return counts(files[k],Number.parseInt(el(k+'Id').value,10),k==='sale'?'Sales export':'Table export');}
+el('compare').onclick=()=>{
+  invalidate();
+  try { render(read('sale'),read('table'),false); }
+  catch(e) { el('err').textContent=e.message; }
+};
+el('badDemo').onclick=()=>demo(true);
+el('goodDemo').onclick=()=>demo(false);
+el('clear').onclick=reset;
+demo(true);
+</script>
+</body>
+</html>

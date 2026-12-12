@@ -1,4 +1,19 @@
-# Can the same sales export run twice?
+# Did every sale reach the table?
+
+Two exports can each contain three rows while one sale is missing. Download [check.html](check.html) with GitHub's **Download raw file** button and open the saved file in your browser. Compare the broken and clean examples. The page also works offline with two of your own CSV files.
+
+![Sales check with one missing ID and one duplicate in three fictional rows](check-preview.png)
+
+## Compare your own exports
+
+1. Export data for the same shop, period, time zone and sale statuses from both tools. Keep only the Sale ID column in each file. Preserve leading zeros and exact case.
+2. Choose the two files and select the ID column in each. Use UTF-8, commas and a header row. Each file can have up to 10,000 data rows, 128 columns and 2 MB. IDs can have up to 150 characters with no surrounding spaces.
+3. Select **Compare IDs**. Counts cover all rows. The preview shows up to 100 IDs with exceptions first. A repeated ID missing from the other side belongs to both categories.
+4. Investigate flagged sales before editing data. **Clear files** removes the inputs and report. Each demo button also clears your files.
+
+The page reads only the files you select, in local browser memory. It makes no network calls or changes to the exports. It compares ID counts only. Check amounts, currencies, timestamps and email fields separately, and run a new test sale to verify that the live connection works.
+
+## Can the same sales export run twice?
 
 **Three sales should still be three rows after a rerun.** Two purchases by the same customer are separate sales. A record repeated at the boundary between two pages should appear once.
 
