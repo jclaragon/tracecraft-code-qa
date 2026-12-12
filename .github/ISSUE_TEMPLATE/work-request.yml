@@ -1,0 +1,38 @@
+name: Request a scoped quote
+description: Ask about a small bug fix, motion titles or one REST API integration.
+title: "Quote: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This request is public. Share a public repository or sanitized example; private materials and payment details are arranged separately after scope is agreed. Requesting a quote does not place an order or require a payment.
+  - type: dropdown
+    id: service
+    attributes:
+      label: Service
+      options:
+        - Small reproducible bug fix — USD50
+        - Motion titles — USD60
+        - REST API integration — USD500
+    validations:
+      required: true
+  - type: textarea
+    id: brief
+    attributes:
+      label: What should the delivery do?
+      description: Describe the current problem and the result you need. Include a public reproduction or reference if available.
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Desired deadline and timezone
+    validations:
+      required: false
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints or acceptance checks
+      description: Tools, formats, versions or checks that matter to you. Keep credentials and private data out of this form.
+    validations:
+      required: false
