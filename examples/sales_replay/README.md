@@ -36,7 +36,29 @@ python3 replay.py
 python3 -m unittest -v
 ```
 
-Compare the first output against [expected.json](expected.json). The ten tests cover overlapping pages, replay, corrections, time zones, missing fields, zero prices, field selection, conflicting copies, failed pages and batch sizes.
+Compare the first output against [expected.json](expected.json). The original ten tests cover overlapping pages, replay, corrections, time zones, missing fields, zero prices, field selection, conflicting copies, failed pages and batch sizes.
+
+## What if the connection drops after a write?
+
+Run `python3 recovery.py` for a separate, AI-assisted simulation with **1,000 fictional sales**. The source has 11 pages and 1,010 entries. Adjacent pages share one sale, so the importer plans 100 batches of 10 unique records.
+
+| Stage | Measured result |
+| --- | --- |
+| Last acknowledged write | Batch 42 |
+| Simulated loss of the response to batch 43 | 430 rows already in the local database |
+| Reopen the database and resume at batch 43 | 58 batches processed, 1,000 unique rows |
+| Replay the entire source | 0 rows changed |
+| Correct one buyer email | 1 row changed, manual note preserved |
+
+The test compares all six mapped fields for every sale after recovery, replay and correction. A separate checkpoint holds a fingerprint of the planned data and the last confirmed batch number. The importer stops if the source changes during recovery, a cursor repeats, two records disagree, a page fails, the seller changes or the backfill exceeds 1,000 distinct sales.
+
+The simulation uses temporary SQLite storage with a unique key and a separate column for manual notes. Actual Airtable tables can contain duplicate IDs, so check them before connecting a production import. The figures above measure local data changes. A repeat API request can still count toward [Airtable usage](https://support.airtable.com/articles/7735693959-Managing-API-call-limits-in-Airtable).
+
+To reproduce the interruption test at each of the 100 batch boundaries, run the following in this folder.
+
+```sh
+python3 -c "from recovery import demo; print(sum(demo(i)['unique_sales'] == 1000 for i in range(1, 101)))"
+```
 
 ## What to check before a real deployment
 
@@ -45,4 +67,4 @@ Compare the first output against [expected.json](expected.json). The ten tests c
 - Process every page in the agreed range. Stop on failed reads or inconsistent copies. Submit at most ten records per batch. Advance the saved position only after confirming each batch.
 - Verify a new test sale, run the import again, compare IDs and counts, then check recovery from an interrupted run. Inspect the result in the buyer's own test table.
 
-The included demo starts with two pages in memory and ends with a simulated table. Live authentication, scheduling, retry handling, refunds and server-side validation are outside this sample.
+Both demos run offline. Live authentication, scheduling, network retries, refund reconciliation and server-side validation require a separate integration test.
