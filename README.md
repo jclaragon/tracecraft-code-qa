@@ -15,3 +15,7 @@ Website code and original sample assets are MIT licensed.
 ## Runnable API integration sample
 
 [GitHub issue digest](examples/github_issue_digest/README.md) is an original Python client that exports public GitHub issues to JSON and spreadsheet-safe CSV, with bounded pagination/retries, response validation and an explicit run report. Its 14 offline tests passed; an unauthenticated live check read two pages and exported six issues, with the page cap disclosed. This is self-initiated sample work and represents no paid order.
+
+## Bank reconciliation sample
+
+[Review eight fictional payments in Portuguese](examples/conciliacao/README.md). Two payments compete for the same invoice. The offline Python example flags both for review even though both score 100 points. The local report includes filters and one unsent draft. The example uses synthetic data throughout.
