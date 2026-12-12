@@ -19,3 +19,7 @@ Website code and original sample assets are MIT licensed.
 ## Bank reconciliation sample
 
 [Review eight fictional payments in Portuguese](examples/conciliacao/README.md). Two payments compete for the same invoice. The offline Python example flags both for review even though both score 100 points. The local report includes filters and one unsent draft. The example uses synthetic data throughout.
+
+## Sales import acceptance check
+
+[Run a repeat-import test](examples/sales_replay/README.md) using synthetic Gumroad sales and a simulated Airtable table. Replaying two overlapping pages preserves three distinct sales and keeps a manually added note intact.

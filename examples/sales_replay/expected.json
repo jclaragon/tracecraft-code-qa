@@ -1,0 +1,21 @@
+{
+  "first": {
+    "created": 3,
+    "changed": 0,
+    "unchanged": 0,
+    "total": 3
+  },
+  "replay": {
+    "created": 0,
+    "changed": 0,
+    "unchanged": 3,
+    "total": 3
+  },
+  "correction": {
+    "created": 0,
+    "changed": 1,
+    "unchanged": 2,
+    "total": 3
+  },
+  "note_preserved": true
+}
