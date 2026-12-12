@@ -11,3 +11,7 @@ The page is static HTML/CSS, without trackers, external fonts or a backend. Serv
 Work requests go through the public GitHub issue form. They are inquiries, not paid contracts. Scope, access, payment and private handoff are agreed before work starts. The listed fixed-price services include one revision and one active delivery at a time. No revenue is represented by this portfolio itself.
 
 Website code and original sample assets are MIT licensed.
+
+## Runnable API integration sample
+
+[GitHub issue digest](examples/github_issue_digest/README.md) is an original Python client that exports public GitHub issues to JSON and spreadsheet-safe CSV, with bounded pagination/retries, response validation and an explicit run report. Its 14 offline tests passed; an unauthenticated live check read two pages and exported six issues, with the page cap disclosed. This is self-initiated sample work and represents no paid order.
