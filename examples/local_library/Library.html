@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Commonplace • Local library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#193c35;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit;border-radius:5px}button{cursor:pointer;border:1px solid #b5c1b7;background:transparent;padding:9px 15px;font-weight:550}button:disabled{opacity:.47;cursor:default}button:not(:disabled):hover{background:#d8e9dc}input,select{background:#fffefa;border:1px solid #c8cdc2;padding:8px 11px;min-width:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c96929;outline-offset:2px}a{color:inherit}.wrap{width:min(1150px,92%);margin:auto}.top{background:#113f36;color:#f7f6ec}.top .wrap,header,.row,.id,.tools,.state{display:flex;align-items:center;gap:12px}.top .wrap,header,.row{justify-content:space-between}.top .wrap{height:64px}.id{font:24px Georgia,serif;letter-spacing:-.65px}.stamp{font-size:11px;letter-spacing:1.4px;font-weight:650}.state{font-size:13px;gap:8px;color:#e5f4e3}.state:before{content:"";width:7px;height:7px;border-radius:50%;background:#b8e7bc}.brand{display:block}header{margin:32px 0 21px}h1,h2,h3,p{margin:0}h1,h2{font:normal 41px/1.12 Georgia,serif;letter-spacing:-1.2px}h2{font-size:31px;overflow-wrap:anywhere}p.soft,.note{color:#516960;font-size:14px;margin-top:6px}.strong{background:#133f35;color:white;border-color:#133f35}.strong:not(:disabled):hover{background:#256554}.tray{padding:12px 16px;border:1px dashed #94a99e;border-radius:7px;font-size:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tray b{display:inline-block;color:#8c451a}.tray button{font-size:13px;padding:5px 9px;margin-left:auto}.over .tray{background:#dbeddb;outline:3px solid #498365}.board{display:grid;grid-template-columns:34% 1fr;min-height:450px;margin-top:18px;border-radius:8px;overflow:hidden;border:1px solid #c7cfc3;background:#fffefa}aside{background:#fcfbf6;border-right:1px solid #d8ded3}.filters{padding:18px 18px 14px;display:flex;gap:9px}.filters input{flex:1;width:20px}.filters select{max-width:45%}.indexTitle{padding:1px 21px 11px;color:#62756d;display:flex;justify-content:space-between}#items{max-height:479px;overflow:auto}#items button{border-radius:0;background:transparent;text-align:left;border:0;border-top:1px solid #e0e3d9;width:100%;display:block;padding:14px 21px;overflow-wrap:anywhere;font-size:15px}#items button[aria-pressed=true]{background:#e2eee4;box-shadow:inset 4px 0 #286954;color:#123e31}#items button:hover{background:#e6ede6}#items small{display:block;font-size:13px;font-weight:400;margin-top:3px;color:#596b62}main{min-width:0;padding:26px 32px 24px}main .row{align-items:flex-start;gap:18px}.sub{overflow-wrap:anywhere;color:#935323;margin:0 0 10px}.body{font:17px/1.57 Georgia,serif;white-space:pre-wrap;word-break:break-word;max-height:205px;overflow:auto;margin:19px 0 11px;color:#273b37}.inline{font-size:13px;white-space:nowrap;padding:6px 10px}#paths{overflow-wrap:anywhere;font:12px/1.55 ui-monospace,Menlo,monospace;color:#4f655c}.connections{margin:20px 0;border-top:1px solid #d8ded3;padding-top:17px}.links{display:flex;gap:9px;flex-wrap:wrap;margin-top:9px}.links button{font-size:14px;background:#f7f6f0;border-color:#dee1d6;text-align:left;overflow-wrap:anywhere;max-width:100%;padding:9px 13px}.links span{display:block;font-weight:400;color:#51665c;font-size:12px;margin-top:2px}summary{cursor:pointer;font-weight:550;font-size:14px}.blank{padding:24px;color:#517064}#edit{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}#edit[hidden],[hidden]{display:none!important}#problem{color:#913c1f;white-space:pre-wrap;max-height:140px;overflow:auto;overflow-wrap:anywhere}footer{margin:16px 0 25px;display:flex;gap:12px;justify-content:space-between;align-items:baseline;font-size:13px;color:#4f665f}.pill{font-weight:600}footer details{max-width:490px}footer li{margin-bottom:8px}.muted{color:#62746a}#live{overflow-wrap:anywhere}
+@media(max-width:850px){header{align-items:flex-start;flex-direction:column}main{padding:22px}.board{grid-template-columns:39% 1fr}.filters{flex-direction:column}.filters input,.filters select{max-width:none;width:100%}h1{font-size:34px}h2{font-size:27px}.top .wrap{height:56px}}
+@media(max-width:650px){.wrap{width:92%}header{margin:22px 0 14px}.board{display:block}aside{border-right:none;border-bottom:1px solid #c7cfc3}.tools{gap:8px;flex-wrap:wrap}.tools button{font-size:14px;padding:10px}.state{font-size:11px}.id{font-size:21px;gap:7px}.brand{width:23px}.tray{gap:6px;font-size:13px}.filters{flex-direction:row;padding:13px}.filters input{flex:1}.filters select{width:41%}#items{max-height:137px}#items button{padding:11px 16px}main{padding:19px 16px}footer{flex-direction:column}.body{font-size:16px}.indexTitle{padding:0 15px 10px}.inline{font-size:12px}#topic{width:100%}.row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><div class="id"><svg viewBox="0 0 30 30" width="30" height="30" class="brand" aria-hidden="true"><g fill="none" stroke="#e9f1da" stroke-width="1.8" stroke-linejoin="round"><path d="M3 12h24v14H3zM6 12V7h7l2 2h9v3M8 7V3h14v6M11 17h8v3h-8z"/></g></svg>Commonplace</div><div class="state">Local session</div></div></div>
+<div class="wrap">
+<header><div><h1>Your library</h1><p class="soft" id="count"></p></div>
+<div class="tools"><input id="picker" type="file" multiple accept=".txt,.md" hidden><button id="open">+ Add files</button><button class="strong" id="save">Download ZIP ↓</button></div></header>
+<div class="tray"><b id="mode">Sample library</b><span id="live" aria-live="polite">Drop .txt or .md files here to replace the samples.</span><button id="reset">Clear samples</button></div>
+<p id="problem" role="alert"></p>
+<section class="board" aria-label="Browse notes">
+<aside><div class="filters"><input id="search" type="search" aria-label="Search files" placeholder="Search notes…"><select id="filter" aria-label="Filter by topic"></select></div>
+<div class="indexTitle stamp"><span>FILES</span><span id="shown"></span></div><div id="items"></div></aside>
+<main id="read" aria-label="Selected note"></main>
+</section>
+<footer><span>Nothing is uploaded. Save a ZIP before closing this tab.</span>
+<details><summary>What goes in the ZIP?</summary><ul><li>Original files are kept byte for byte in numbered folders. Export names are made portable. The manifest records their exact original names.</li><li>Text copies use UTF-8 and consistent line endings. Markdown tags are kept. Topics are simple suggestions you can edit.</li><li>Shared words link notes. See Read me.txt for the alphabetical index and library.json for the data. A search filters the screen only.</li><li>Up to 40 TXT or Markdown files, 1 MiB each and 8 MiB total. PDFs, scans and rich documents are skipped.</li><li>This tool does not remove private information. Keep your archive private.</li></ul></details></footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), enc=new TextEncoder(),MiB=1048576;
+const samples=[
+ ['Camera notebook.txt','Morning light comes through the studio window at a low angle. A sheet of white card reflects light into the shadows on a ceramic cup.\n\nCompare two exposures at the same shutter speed. Put the card closer to the cup for the second frame.'],
+ ['Clay notes.md','A wide ceramic cup dries slowly at the base. Leave the handle under loose paper overnight. The next morning, turn the cup over and check the rim.'],
+ ['Seed starts.txt','The seedlings bend toward the window. Give the tray a quarter turn each morning for even light. Water from below and check the roots once a week.'],
+ ['Sketchbook.txt','A few lines in charcoal are enough for a sketch. Draw the shadows before the edges and let the white paper do the rest.'],
+ ['Window bench.md','Measure the window opening twice. Leave room on the bench for a seed tray. Sand the wood along the grain before the final coat.']
+];
+const rules=[['Photography',/\b(camera|exposure|shutter|photograph)\b/i],['Ceramics',/\b(clay|glaze|kiln)\b/i],['Gardening',/\b(seedlings?|planting|garden|roots|sprouts?)\b/i],['Drawing',/\b(sketch|charcoal|drawing|pencils?)\b/i],['Woodwork',/\b(wood|timber|joinery|sawdust)\b/i],['Cooking',/\b(recipe|oven|flour|sauce|bake|whisk)\b/i],['Mechanics',/\b(gearbox|torque|bearing|pulley|gears)\b/i],['Robotics',/\b(robot|robotics|actuator|servo)\b/i]];
+const ignored=new Set('the and also are your their from that have then this with which before after into same its for you first here next than other about through using use were every more does still will under near they when most over some once enough para sobre como pero las los por más una que del con cada como todos todo este esa'.split(' '));
+const sort=(a,b)=>a.localeCompare(b,'en',{sensitivity:'base',numeric:true})||a.localeCompare(b,'en');
+const label=(tag,text,name='')=>{const n=document.createElement(tag);n.textContent=text;if(name)n.className=name;return n};
+const button=(text,handler,style)=>{const b=label('button',text,style);b.onclick=handler;return b};
+const safeName=value=>value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9 _-]/g,'_').trim().replace(/ +/g,'_').slice(0,65)||'note';
+const bodyText=b=>new TextDecoder('utf-8',{fatal:true}).decode(b).replace(/\r\n?/g,'\n').split('\n').map(x=>x.trimEnd()).join('\n').trim()+'\n';
+let data=[],selected=null,sample=true,busy=false,topicPick='';let next=1;
+function note(name,raw){
+ const body=bodyText(raw);
+ if(!body.trim()||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(body))throw Error('Empty or binary');
+ const tag=body.match(/^#topic:[ \t]*([^\n]{1,35})$/im);
+ const topic=tag?.[1].trim()||rules.find(([,r])=>r.test(name+' '+body))?.[0]||'Unfiled';
+ const tokens=new Set();
+ for(const m of body.matchAll(/\p{L}{3,42}/gu)){
+   const word=m[0].toLowerCase();
+   if(!ignored.has(word))tokens.add(word);
+   if(tokens.size>=1200)break;
+ }
+ return {id:next++,name,body,raw,topic,tokens};
+}
+function pathFor(x){
+ const stem=safeName(x.name.replace(/\.[^.]+$/,'')),id=String(x.id).padStart(3,'0');
+ const topic=safeName(x.topic).slice(0,36),ext=/\.md$/i.test(x.name)?'.md':'.txt';
+ return {original:'01 Originals/'+id+'/file_'+stem+ext,
+         text:'02 Reading/Topic_'+topic+'/'+id+'_'+stem+'.txt'};
+}
+function related(item){
+ return data.filter(x=>x!==item).map(x=>({file:x,words:[...item.tokens].filter(w=>x.tokens.has(w)).sort(sort)}))
+ .filter(x=>x.words.length>0).sort((a,b)=>b.words.length-a.words.length||sort(a.file.name,b.file.name));
+}
+function loadSamples(){
+ next=1;data=samples.map(([n,t])=>note(n,enc.encode(t)));sample=true;clearFilters();
+ $('problem').textContent='';$('live').textContent='Drop .txt or .md files here to replace the samples.';render();
+}
+function clearFilters(){$('search').value='';topicPick='';selected=null}
+function openOne(x){
+ clearFilters();selected=x;render();
+ if(innerWidth<=650)$('read').scrollIntoView({block:'start'});
+}
+function render(){
+ data.sort((a,b)=>sort(a.name,b.name)||a.id-b.id);
+ const topics=[...new Set(data.map(n=>n.topic))].sort(sort);
+ if(!topics.includes(topicPick))topicPick='';
+ $('filter').replaceChildren(new Option('All topics',''),...topics.map(t=>new Option(t,t)));
+ $('filter').value=topicPick;
+ $('mode').textContent=sample?'Sample library':'Your files';
+ $('reset').textContent=sample?'Clear samples':data.length?'Clear library':'Show samples';
+ $('save').disabled=busy||!data.length;$('open').disabled=$('reset').disabled=busy;
+ const pairs=data.reduce((s,n)=>s+related(n).length,0)/2;
+ $('count').textContent=[data.length+' file'+(data.length===1?'':'s'),topics.length+' topic'+(topics.length===1?'':'s'),pairs+' shared-word link'+(pairs===1?'':'s')].join('   ·   ');
+ const q=$('search').value.trim().toLowerCase(), visible=data.filter(n=>(!topicPick||n.topic===topicPick)&&(!q||[n.name,n.topic,n.body].some(s=>s.toLowerCase().includes(q))));
+ if(!visible.includes(selected))selected=visible[0];
+ $('items').replaceChildren();
+ $('shown').textContent=visible.length+' OF '+data.length;
+ const pane=$('read');pane.replaceChildren();
+ if(!visible.length){pane.append(label('h2',data.length?'No matching notes':'Add your first note'),label('p',data.length?'Try a different word or topic.':'Choose plain UTF-8 text or Markdown. Add a line such as “#topic: Maps” to a note to create a new topic.','note'));return}
+ for(const x of visible){
+  const item=button(x.name,()=>{selected=x;render();if(innerWidth<=650)pane.scrollIntoView({block:'start'})});
+  item.setAttribute('aria-pressed',String(x===selected));item.append(label('small',x.topic+'   ·   '+x.raw.length.toLocaleString('en')+' bytes'+(data.filter(v=>v.name===x.name).length>1?'   ·   #'+x.id:'')));
+  $('items').append(item);
+ }
+ const x=selected,top=label('div','','row'),title=label('div','');
+ title.append(label('p',x.topic.toUpperCase(),'stamp sub'),label('h2',x.name));
+ const form=label('div','');form.id='edit';form.hidden=true;
+ const box=document.createElement('input');box.value=x.topic;box.id='topic';box.setAttribute('aria-label','Topic name');box.maxLength=35;
+ const apply=()=>{if(!box.value.trim())return; x.topic=box.value.trim();openOne(x)};
+ box.onkeydown=e=>{if(e.key==='Enter')apply();if(e.key==='Escape')form.hidden=true};
+ form.append(box,button('Apply',apply,'inline'));
+ top.append(title,button('Edit topic',()=>{form.hidden=!form.hidden;if(!form.hidden){box.focus();box.select()}},'inline'));
+ const links=related(x);const sec=label('div','','connections'),list=label('div','','links');
+ sec.append(label('p','RELATED NOTES','stamp muted'));
+ for(const a of links){
+   const link=button(a.file.name,()=>openOne(a.file));
+   link.append(label('span',a.words.slice(0,4).join(' · ')));
+   list.append(link);
+ }
+ if(!links.length)list.append(label('p','No shared terms in this collection.','note'));
+ sec.append(list);
+ const details=label('details','');details.id='paths';const summary=label('summary','Export paths');
+ details.append(summary,...Object.values(pathFor(x)).map(p=>label('div',p)));
+ pane.append(top,form,label('div',x.body.slice(0,9000),'body'));
+ if(x.body.length>9000)pane.append(label('span','Preview limited to the first 9,000 characters. The export includes the whole note.','note'));
+ pane.append(sec,details);
+}
+async function add(files){
+ if(busy||!files.length)return;busy=true;render();
+ const accepted=[],reject=[];let count=sample?0:data.length,used=sample?0:data.reduce((n,x)=>n+x.raw.length,0);
+ for(const file of files){
+  const reason=!/\.(md|txt)$/i.test(file.name)?'needs .txt or .md':file.size>MiB?'over 1 MiB':count>=40||used+file.size>8*MiB?'session limit':'';
+  if(reason){reject.push(file.name+' — '+reason);continue}
+  try{
+   const x=note(file.name,new Uint8Array(await file.arrayBuffer()));accepted.push(x);used+=file.size;count++;
+  }catch{reject.push(file.name+' — needs readable UTF-8 text')}
+ }
+ if(accepted.length){
+  if(sample){data=[];sample=false;next=1;for(const n of accepted)n.id=next++}
+  data.push(...accepted);clearFilters();
+ }
+ busy=false;
+ $('live').textContent=accepted.length+' added. '+reject.length+' skipped. Drop more notes to add them.';
+ $('problem').textContent=reject.join('\n');render();
+}
+const crcTable=Uint32Array.from({length:256},(_,i)=>{
+ let n=i;for(let k=0;k<8;k++)n=(n>>>1)^((n&1)?0xedb88320:0);return n>>>0;
+});
+function crc(bytes){let c=0xffffffff;for(let b of bytes)c=(c>>>8)^crcTable[(c^b)&255];return (c^0xffffffff)>>>0}
+function zip(entries){
+ const local=[],central=[];let offset=0,cdSize=0;
+ for(let [file,bytes] of entries){
+   const name=enc.encode(file),size=bytes.length;
+   const h=new Uint8Array(30),v=new DataView(h.buffer);
+   v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,2048,true);
+   v.setUint16(12,33,true);v.setUint32(14,crc(bytes),true);
+   v.setUint32(18,size,true);v.setUint32(22,size,true);v.setUint16(26,name.length,true);
+   const c=new Uint8Array(46),u=new DataView(c.buffer);
+   u.setUint32(0,0x02014b50,true);u.setUint16(4,20,true);c.set(h.subarray(4),6);
+   u.setUint32(42,offset,true);
+   local.push(h,name,bytes);central.push(c,name);
+   offset+=h.length+name.length+size;cdSize+=c.length+name.length;
+ }
+ const e=new Uint8Array(22),v=new DataView(e.buffer);
+ v.setUint32(0,0x06054b50,true);v.setUint16(8,entries.length,true);
+ v.setUint16(10,entries.length,true);v.setUint32(12,cdSize,true);v.setUint32(16,offset,true);
+ return new Blob([...local,...central,e],{type:'application/zip'});
+}
+function download(){
+ const entries=[],index=[];
+ for(const n of data){
+  const paths=pathFor(n);
+  entries.push([paths.original,n.raw],[paths.text,enc.encode(n.body)]);
+  index.push({id:n.id,filename:n.name,topic:n.topic,bytes:n.raw.length,...paths,
+    related:related(n).map(l=>({id:l.file.id,shared:l.words.slice(0,15)}))});
+ }
+ const guide=['COMMONPLACE     /     INDEX','',
+  'Find the numbered originals in 01 Originals. Topic folders are in 02 Reading.',
+  'Numbers in See also refer to the file numbers below. Shared words are hints.',
+  'Only the text copies have normalized line endings and trimmed spaces.',''];
+ for(const row of index){
+  const fmt=id=>String(id).padStart(3,'0');
+  const plain=value=>value.replace(/[\r\n\t]/g,' ');
+  guide.push(fmt(row.id)+'   '+plain(row.filename)+'   /   '+plain(row.topic),
+   '      '+row.original,'      '+row.text);
+  if(row.related.length)guide.push('      See also   '+row.related.map(link=>fmt(link.id)+' ('+link.shared.slice(0,3).join(', ')+')').join('   '));
+  guide.push('');
+ }
+ entries.push(['03 Index/Read me.txt',enc.encode(guide.join('\r\n'))]);
+ entries.push(['03 Index/library.json',enc.encode(JSON.stringify(index,null,2)+'\n')]);
+ const uri=URL.createObjectURL(zip(entries)),a=document.createElement('a');
+ a.href=uri;a.download=sample?'Sample-library.zip':'My-library.zip';a.click();
+ setTimeout(()=>URL.revokeObjectURL(uri),30000);
+}
+$('open').onclick=()=>$('picker').click();
+$('picker').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';add(files)};
+$('filter').onchange=e=>{topicPick=e.target.value;render()};
+$('search').oninput=render;
+$('save').onclick=download;
+$('reset').onclick=()=>{
+ if(!data.length){loadSamples();return}
+ if(!sample&&!confirm('Clear this tab? Your source files and previously saved ZIPs will stay on disk.'))return;
+ data=[];sample=false;next=1;clearFilters();$('problem').textContent='';$('live').textContent='Drop .txt or .md files here.';render()
+};
+document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('over')});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('over')});
+document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('over');add(Array.from(e.dataTransfer.files))});
+loadSamples();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+COMMONPLACE     /     INDEX
+
+Find the numbered originals in 01 Originals. Topic folders are in 02 Reading.
+Numbers in See also refer to the file numbers below. Shared words are hints.
+Only the text copies have normalized line endings and trimmed spaces.
+
+001   Camera notebook.txt   /   Photography
+      01 Originals/001/file_Camera_notebook.txt
+      02 Reading/Topic_Photography/001_Camera_notebook.txt
+      See also   002 (ceramic, cup, morning)   003 (light, morning, window)   004 (shadows, white)   005 (window)
+
+002   Clay notes.md   /   Ceramics
+      01 Originals/002/file_Clay_notes.md
+      02 Reading/Topic_Ceramics/002_Clay_notes.txt
+      See also   001 (ceramic, cup, morning)   003 (check, morning, turn)   004 (paper)   005 (leave)
+
+003   Seed starts.txt   /   Gardening
+      01 Originals/003/file_Seed_starts.txt
+      02 Reading/Topic_Gardening/003_Seed_starts.txt
+      See also   001 (light, morning, window)   002 (check, morning, turn)   005 (tray, window)
+
+004   Sketchbook.txt   /   Drawing
+      01 Originals/004/file_Sketchbook.txt
+      02 Reading/Topic_Drawing/004_Sketchbook.txt
+      See also   001 (shadows, white)   002 (paper)
+
+005   Window bench.md   /   Woodwork
+      01 Originals/005/file_Window_bench.md
+      02 Reading/Topic_Woodwork/005_Window_bench.txt
+      See also   003 (tray, window)   001 (window)   002 (leave)
