@@ -1,0 +1,25 @@
+{
+  "kernel": "Open CASCADE 8.0 via replicad-opencascadejs 1.2.1",
+  "units": "mm",
+  "surface": "z = 18 + x/2, -24 <= x <= 24, -36 <= y <= 0",
+  "target": "x² + y² = 900, 0 <= z <= 36",
+  "curve": "Elliptical arc",
+  "endpoints": [
+    [
+      -24,
+      -18,
+      6
+    ],
+    [
+      24,
+      -18,
+      30
+    ]
+  ],
+  "integratedLengthMm": 60.6725377789109,
+  "stepReimportLengthMm": 60.67253777828594,
+  "samplesOnReimport": 101,
+  "largestResidualMm": 1.5063505998114124e-12,
+  "toleranceMm": 0.000001,
+  "mitcadRuntimeTested": false
+}

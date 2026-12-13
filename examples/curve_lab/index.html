@@ -1,0 +1,86 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One curve on a cylinder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152e39;background:#e7ede9;font:16px/1.47 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.01em}main{max-width:1300px;margin:auto;padding:32px 40px}header,.bar,footer,.legend,.step{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.label,header,footer{font:600 12px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.075em;text-transform:uppercase}header{color:#385864;border-bottom:1px solid #b7c8bf;padding-bottom:15px}h1{font-size:clamp(34px,4vw,60px);letter-spacing:-.055em;font-weight:690;line-height:1.08;margin:22px 0}article{display:grid;grid-template-columns:1.65fr 1fr;background:#fffef8;box-shadow:0 8px 28px #16262f0a;overflow:hidden;border-radius:16px}figure{background:#122b38;margin:0;color:#f2faff;display:flex;flex-direction:column;justify-content:center;position:relative;padding:20px}figure .label{color:#b6ccd1;display:flex;justify-content:space-between;gap:10px}svg{width:100%;display:block;aspect-ratio:640/460;overflow:visible;touch-action:pan-y;cursor:grab}svg:active{cursor:grabbing}.legend{font-size:13px;justify-content:center;gap:12px 22px}.legend span:before{content:'';display:inline-block;border-radius:2px;width:14px;height:4px;vertical-align:middle;margin-right:6px;background:var(--ink)}aside{padding:28px 30px}h2{margin:7px 0;font-size:clamp(24px,2.2vw,34px);letter-spacing:-.04em;line-height:1.2}p{margin:10px 0 15px;color:#435967}aside .label{color:#38736d}.control{display:flex;gap:5px;align-items:stretch;margin:14px 0 18px}button,a{font:600 14px/1.15 -apple-system,BlinkMacSystemFont,Arial,sans-serif;border-radius:7px;cursor:pointer}button{border:1px solid #bfd0ca;background:#f7f9f4;color:#244754;padding:11px 7px;flex:1}button[aria-pressed=true]{border-color:#123e42;background:#123e42;color:white}button:hover{border-color:#15877b}input{width:100%;margin:12px 0 22px;accent-color:#19786e}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ff9941;outline-offset:3px}.bar{font-weight:600;font-size:14px}output{font-variant-numeric:tabular-nums;color:#115e5a}.result{padding:15px 0 4px;border-top:1px solid #d4dbd4;border-bottom:1px solid #d4dbd4}.result p{font-size:15px;min-height:4.35em;margin:6px 0 10px}.step{gap:8px}.step a{background:#e4efea;color:#105a52;text-align:center;padding:12px;flex:1;text-decoration:none}.step a:hover{text-decoration:underline}small{display:block;color:#47636b;font-size:13px;line-height:1.45;margin:14px 0}footer{margin-top:18px;font-size:11px;color:#4a6667}#rotate{position:relative;width:96px;z-index:3;margin:5px 0 -15px;accent-color:#94ecd4}#chart text{font:600 14px ui-monospace,Menlo,monospace;fill:#e5f2ef}#chart .dim{fill:#a2bac5;font-size:12px}@media(max-width:870px){main{padding:20px 18px}article{grid-template-columns:1fr}figure{padding:15px}aside{padding:20px}.label,header{font-size:10px}.legend{font-size:12px;gap:12px}#rotate{width:66px;margin:6px 0 -10px}.result p{min-height:0}}@media(max-width:490px){h1{font-size:33px}.legend{font-size:11px;gap:10px}.control button{font-size:13px}header{gap:4px}#chart text{font-size:17px}#chart .dim{font-size:16px}main{padding:15px 10px}}
+</style>
+<main><header><span>Curve study &nbsp; / &nbsp; 01</span><span>Sketch → surface → intersection</span></header>
+<h1>One curve on a cylinder</h1>
+<article><figure><div class="label"><span>Rotate view</span><span>Ø 60 × 36 mm</span></div><input id="rotate" type="range" min="-65" max="65" value="32" aria-label="Rotate view">
+<svg id="chart" viewBox="0 0 640 460" role="img" aria-label="A tilted line swept forward intersects a cylindrical face. Orange marks the resulting arc."></svg>
+<div class="legend"><span style="--ink:#fffdf2">Sketch</span><span style="--ink:#55ddcd">Extruded surface</span><span style="--ink:#ff9f52">Intersection</span></div></figure>
+<aside><div class="label">Try the geometry</div><h2>Control the reach</h2>
+<p>Extend the sloping sketch line into a sheet. Where the sheet meets the cylinder wall, it traces an arc.</p>
+<div class="control"><button id="short">Too short</button><button id="one">One side</button><button id="both">Both sides</button></div>
+<div class="bar"><label for="reach">Distance per side</label><output id="distance"></output></div><input type="range" min="10" max="42" step="1" value="36" id="reach">
+<div class="result" aria-live="polite"><div class="label" id="points"></div><h2 id="peak"></h2><p id="why"></p></div>
+<small>STEP files use the one-sided 36 mm setting. Open CASCADE reproduced a 60.673 mm arc. This independent study has not been run in MitCad.</small>
+<div class="step"><a href="./curve.step" download>Curve STEP ↓</a><a href="./cylinder.step" download>Cylinder STEP ↓</a></div>
+</aside></article>
+<footer><span>Units in millimetres</span><span>XY radius 30 &nbsp; / &nbsp; Z = 18 + X / 2</span></footer></main>
+<script>
+const $=id=>document.getElementById(id),fig=$('chart'),pi=Math.PI
+let both=false
+const steps=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n))
+function draw(){
+ const d=+$('reach').value,a=+$('rotate').value*pi/180,c=Math.cos(a),s=Math.sin(a),cs=Math.cos(.52),sn=Math.sin(.52),scale=6.25
+ const p=([x,y,z])=>[313+scale*(c*x+s*y),230+scale*(sn*(s*x-c*y)-cs*(z-18))]
+ const xy=v=>p(v).map(t=>t.toFixed(2)).join(',')
+ let g=''
+ function line(path,color,w=1,opacity=1,fill='none',dash=''){
+  g+='<polyline points="'+path.map(xy).join(' ')+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+opacity+'" fill="'+fill+'" stroke-dasharray="'+dash+'"/>'
+ }
+ function circle(pt,r,col){
+  const [x,y]=p(pt)
+  g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="#133243" stroke-width="1.8"/>'
+ }
+ const ring=(t,z)=>[30*Math.cos(t+a),30*Math.sin(t+a),z]
+ const half=(z,side)=>steps(90,t=>ring((side+t)*pi,z))
+ for(let j=-40;j<=40;j+=5){
+  line([[-40,j,0],[40,j,0]],'#a7d3d7',.8,.12)
+  line([[j,-40,0],[j,40,0]],'#a7d3d7',.8,.12)
+ }
+ for(let i=0;i<2;i++){
+  const k=1-i
+  line([...half(0,k),...half(36,k).reverse(),ring(pi*k,0)],'none',0,k?.3:.18,'#6196ae')
+  for(let j=0;j<8;j++)line([ring((k+j/8)*pi,0),ring((k+j/8)*pi,36)],'#bbdeed',.75,k?.14:.25)
+ }
+ line(half(0,0),'#92afc5',1,.7,'none','5 6')
+ line(half(0,1),'#afcede',1.5)
+ for(let j=0;j<2;j++)line([ring(pi*j,0),ring(pi*j,36)],'#bfdce5',1.4)
+ line([...half(36,0),...half(36,1)],'#d6ecf1',1.6,.95,'#31505f')
+ const sheet=(x,y)=>[x,y,18+x/2],lo=-d,hi=both?d:0
+ line([sheet(-24,lo),sheet(24,lo),sheet(24,hi),sheet(-24,hi),sheet(-24,lo)],'#61e1c7',1.75,.82,'#308e88')
+ for(let k=-24;k<=24;k+=4)line([sheet(k,lo),sheet(k,hi)],'#98fff0',1,.42,'none','4 4')
+ line([sheet(-24,0),sheet(24,0)],'#fffdf2',3)
+ for(let x of [-24,24])circle(sheet(x,0),4.8,'#fffdf2')
+ const sides=both?[-1,1]:[-1],L=Math.asin(.8),inner=Math.acos(Math.min(1,d/30))
+ const arcs=d<=18?[]:d<30?[[-L,-inner],[inner,L]]:[[-L,L]]
+ let length=0
+ for(let side of sides){
+    if(d===18)for(let x of [-24,24])circle(sheet(x,side*18),5,'#ff9f52')
+    for(let [start,end] of arcs){
+     let arc=steps(160,t=>{const b=start+t*(end-start);return sheet(30*Math.sin(b),side*30*Math.cos(b))})
+     line(arc,'#102c38',8,.85)
+     line(arc,'#ff9f52',4.6)
+     circle(arc[0],5.3,'#ffe0b1')
+     circle(arc[160],5.3,'#ffe0b1')
+     for(let j=0;j<1000;j++)length+=(end-start)/1000*Math.hypot(30,15*Math.cos(start+(end-start)*(j+.5)/1000))
+    }
+ }
+ fig.innerHTML=g
+ const k=arcs.length*sides.length
+ $('distance').textContent=d+' mm'
+ $('points').textContent=k?'Total length   '+length.toFixed(3)+' mm':d===18?'Endpoint contact only':'No contact'
+ $('peak').textContent=k===1?'One continuous arc':k===0?'No curve':k+' separate arcs'
+ $('why').textContent=d<18?'The sheet stops before reaching the cylinder wall. Increase the distance past 18 mm.':d===18?'The sheet just touches the ends of the span. There is no arc of positive length yet.':d<30?'The ends reach the wall first. Extend the sheet to at least 30 mm to close the gap in the middle.':both?'The sheet cuts the near and far sides. Choose one side to keep a single path.':'The sheet reaches the near wall across its whole width. The cylinder stays intact.'
+ for(const [id,active] of [['one',!both&&d>=30],['both',both],['short',!both&&d<30]])$(id).setAttribute('aria-pressed',active)
+}
+for(const [key,dist] of [['short',25],['one',36],['both',36]])$(key).onclick=()=>{both=key==='both';$('reach').value=dist;draw()}
+$('reach').oninput=$('rotate').oninput=draw
+let start=null
+fig.onpointerdown=e=>{start=[e.clientX,+$('rotate').value];fig.setPointerCapture(e.pointerId)}
+fig.onpointermove=e=>{if(start){$('rotate').value=start[1]+(e.clientX-start[0])*.4;draw()}}
+fig.onlostpointercapture=()=>start=null
+draw()
+</script></html>
