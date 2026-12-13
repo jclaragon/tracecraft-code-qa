@@ -103,7 +103,7 @@ def reconcile(original, db):
         raise RuntimeError("Incorrect row count")
     for s in original:
         expected = {'Sale ID': s['id'], 'Product ID': s['product_id'], 'Buyer email': s['email'],
-                    'Sold UTC': s['created_at'], 'Source price': s['price'], 'Currency': s['currency'].upper()}
+                    'Sold UTC': s['created_at'], 'USD price cents': s['price'], 'Sale currency': s['currency'].upper()}
         if rows[s['id']][0] != expected:
             raise RuntimeError("Unexpected field or value")
     if rows["S0007"][1] != "Manual note":

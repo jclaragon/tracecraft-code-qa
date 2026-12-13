@@ -21,7 +21,20 @@ class TestReplay(unittest.TestCase):
         self.assertTrue(result['note_preserved'])
 
     def test_zero_price(self):
-        self.assertEqual(map_sale(dict(self.sale, price=0))['Source price'], 0)
+        self.assertEqual(map_sale(dict(self.sale, price=0))['USD price cents'], 0)
+
+    def test_local_charge_does_not_replace_price(self):
+        for currency, total in [('jpy', 1441), ('mxn', 19510)]:
+            with self.subTest(currency=currency):
+                charge = dict(currency=currency, total_cents=total)
+                row = map_sale(dict(self.sale, price=999, currency='usd', buyer_presentment=charge))
+                self.assertEqual(row['USD price cents'], 999)
+                self.assertEqual(row['Sale currency'], 'USD')
+                self.assertNotIn(total, row.values())
+
+    def test_source_currency_is_an_independent_code(self):
+        row = map_sale(dict(self.sale, price=0, currency='mxn'))
+        self.assertEqual((row['USD price cents'], row['Sale currency']), (0, 'MXN'))
 
     def test_conflict(self):
         self.pages[1]['sales'][0]['price'] += 1
@@ -30,7 +43,7 @@ class TestReplay(unittest.TestCase):
 
     def test_excluded_fields(self):
         payload = map_sale(dict(self.sale, zip_code='FAKE', license_key='DEMO'))
-        self.assertEqual(set(payload), {'Sold UTC','Sale ID','Product ID','Buyer email','Source price','Currency'})
+        self.assertEqual(set(payload), {'Sold UTC','Sale ID','Product ID','Buyer email','USD price cents','Sale currency'})
 
     def test_integer_amount(self):
         for price in [-2, False, 1.99, None, 2**53]:

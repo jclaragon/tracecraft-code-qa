@@ -60,10 +60,18 @@ To reproduce the interruption test at each of the 100 batch boundaries, run the 
 python3 -c "from recovery import demo; print(sum(demo(i)['unique_sales'] == 1000 for i in range(1, 101)))"
 ```
 
+## Which amount is this?
+
+The six fields include **USD price cents** from the top-level `price` and **Sale currency** from the separate top-level `currency` code. Keep these columns separate when displaying a price. The code alone does not tell you what the buyer paid in local currency.
+
+In the [Gumroad sales API](https://gumroad.com/api), an optional `buyer_presentment` object describes local charges. For example, a synthetic sale with `price = 999` and a JPY `buyer_presentment.total_cents = 1441` has a US$9.99 accounting price and a ¥1,441 buyer charge. This example only writes the accounting price. Neither figure measures net proceeds.
+
+If you used the earlier sample, rename **Source price** to **USD price cents** and **Currency** to **Sale currency** in the test table before comparing the examples. The values have not changed.
+
 ## What to check before a real deployment
 
 - Use a single seller and an empty test table. If the target contains data, check for duplicate Sale IDs and resolve conflicts first.
-- Map the sales API's sale ID to a text field used for matching. Write only the six mapped fields. Keep source price as an integer and currency separate. Agree on display units for each currency before calculating any totals.
+- Map the sales API's sale ID to a text field used for matching. Write only the six mapped fields. Use an integer column for USD cents. Agree on any additional buyer charge fields before calculating totals.
 - Process every page in the agreed range. Stop on failed reads or inconsistent copies. Submit at most ten records per batch. Advance the saved position only after confirming each batch.
 - Verify a new test sale, run the import again, compare IDs and counts, then check recovery from an interrupted run. Inspect the result in the buyer's own test table.
 

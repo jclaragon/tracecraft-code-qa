@@ -28,7 +28,7 @@ def map_sale(sale):
         raise ValueError('Invalid buyer email')
     return {'Sale ID':field(sale,'id'), 'Product ID':field(sale,'product_id'),
             'Buyer email':email, 'Sold UTC':date.astimezone(timezone.utc).isoformat(),
-            'Source price':price, 'Currency':code.upper()}
+            'USD price cents':price, 'Sale currency':code.upper()}
 
 
 def plan(pages):
