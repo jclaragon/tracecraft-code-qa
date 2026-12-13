@@ -1,38 +1,47 @@
-name: Request a scoped quote
-description: Ask about a small bug fix, motion titles or one REST API integration.
+name: "Request a scoped quote"
+description: "Choose a service or describe another project. Public form."
 title: "Quote: "
 body:
   - type: markdown
     attributes:
       value: |
-        This request is public. Share a public repository or sanitized example; private materials and payment details are arranged separately after scope is agreed. Requesting a quote does not place an order or require a payment.
+        **This request is public.** Use fictional data. Leave out contact details, client files, passwords and payment information. If you found us on a freelance platform, please contact us there.
+
+        A quote is free. Sending this form creates a public GitHub issue. We agree on scope, timing and price before work starts. TraceCraft uses OpenAI Codex.
   - type: dropdown
     id: service
     attributes:
-      label: Service
+      label: "Service"
+      description: "Choose the closest match or select Another project."
       options:
-        - Small reproducible bug fix — USD50
-        - Motion titles — USD60
-        - REST API integration — USD500
+        - "Sales import test · USD 50"
+        - "Small software fix · USD 50"
+        - "Subtitle timing after cuts · USD 55.56"
+        - "Motion titles · USD 60"
+        - "Blender Geometry Nodes test · USD 100"
+        - "3D animation contact check · USD 225"
+        - "REST API integration · USD 500"
+        - "Another project"
     validations:
       required: true
   - type: textarea
     id: brief
     attributes:
-      label: What should the delivery do?
-      description: Describe the current problem and the result you need. Include a public reproduction or reference if available.
+      label: "What result do you need?"
+      description: "Tell us what happens now and what should happen instead. Use a short example without private details."
+      placeholder: "For example, a second import should leave three sales and keep my manual note."
     validations:
       required: true
   - type: input
     id: deadline
     attributes:
-      label: Desired deadline and timezone
+      label: "Desired deadline and time zone"
     validations:
       required: false
   - type: textarea
     id: constraints
     attributes:
-      label: Constraints or acceptance checks
-      description: Tools, formats, versions or checks that matter to you. Keep credentials and private data out of this form.
+      label: "Formats, versions or checks"
+      description: "How will you verify the result? Mention any software versions, input formats or output sizes that matter."
     validations:
       required: false

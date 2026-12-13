@@ -7,11 +7,12 @@
   <meta name="theme-color" content="#123a36">
   <title>TraceCraft | Import tests, software fixes and motion studies</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="quotes.css">
 </head>
 <body>
   <header class="shell topbar">
     <a class="brand" href="#"><span class="brand-icon" aria-hidden="true">T</span>TraceCraft</a>
-    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#motion">Motion</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#motion">Motion</a><a href="#contact">Quotes · ES</a></nav>
   </header>
   <main>
     <section class="shell hero" aria-labelledby="headline">
@@ -86,12 +87,146 @@
       <p class="small muted">The sample demonstrates coded motion graphics and format adaptation. Both versions use the same timing.</p>
     </section>
 
-    <section id="contact" class="shell contact section">
-      <div id="services"><p class="eyebrow">Work inquiries</p><h2>Have a similar problem?</h2><p>Describe a small example, the result you need and any deadline. The issue form is public. Leave out customer data, credentials and payment details.</p><p class="small">If we met on a freelance platform, please keep messages and payments there.</p></div>
-      <a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml">Ask about a project <span aria-hidden="true">↗</span></a>
+    <section id="contact" class="shell section" aria-label="Project quotes / Cotizaciones">
+      <div id="services" class="quote-head">
+        <p class="eyebrow">TraceCraft / USD</p>
+        <div id="quote-languages" hidden role="group" aria-label="Quote language / Idioma de cotización">
+          <button type="button" lang="en" aria-pressed="true">English</button>
+          <button type="button" lang="es" aria-pressed="false">Español</button>
+        </div>
+      </div>
+      <div id="quote-fallback">
+        <h2>Request a quote · <span lang="es">Pide una cotización</span></h2>
+        <p>Public forms. Use fictional examples. Keep platform orders on their original platform.</p>
+        <p lang="es">Formularios públicos. Usa ejemplos ficticios. Mantén los pedidos de otras plataformas en su canal original.</p>
+        <div class="quote-actions"><a href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml" class="button primary">Ask in English ↗</a><a href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=cotizacion.yml" class="button primary" lang="es">Cotizar en español ↗</a></div>
+      </div>
+      <div id="quote-tool" hidden>
+      <div class="quote-pane" lang="en">
+        <div class="quote-copy">
+          <h2>What do you need?</h2>
+          <label for="project-en">Choose a service</label>
+          <select id="project-en">
+            <option value="import">Sales import test</option>
+            <option value="fix">Small software fix</option>
+            <option value="subtitles">Subtitle timing after cuts</option>
+            <option value="titles">Motion titles</option>
+            <option value="blender">Blender Geometry Nodes test</option>
+            <option value="motion">3D animation contact check</option>
+            <option value="api">REST API integration</option>
+            <option value="custom">Another project</option>
+          </select>
+          <p>One revision included. Confirm scope, timing and funding before work starts.</p>
+        </div>
+        <div class="quote-detail" aria-live="polite" aria-atomic="true">
+          <div class="quote-offer" data-service="import">
+            <div class="quote-value">US$50</div>
+            <p>Replay up to 1,000 fictional sales and check for missing or duplicate rows after a restart. Includes a Python test and an HTML report.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;service=Sales%20import%20test%20%C2%B7%20USD%2050">Request a quote <span aria-hidden="true">↗</span></a><a class="quote-demo" href="examples/sales_replay/check.html">View example <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="fix" hidden>
+            <div class="quote-value">US$50</div>
+            <p>One reproducible issue in a single Python, JavaScript or TypeScript package. Includes a patch, a regression test and run instructions.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;service=Small%20software%20fix%20%C2%B7%20USD%2050">Request a quote <span aria-hidden="true">↗</span></a><a class="quote-demo" href="examples/editor_copy/copy-check.png">View example <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="subtitles" hidden>
+            <div class="quote-value">US$55.56</div>
+            <p>One English or Spanish SRT with up to 300 cues and 20 retained sections. Get SRT, WebVTT, a cut log and a script. Straight cuts only.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;service=Subtitle%20timing%20after%20cuts%20%C2%B7%20USD%2055.56">Request a quote <span aria-hidden="true">↗</span></a><a class="quote-demo" href="examples/retime/index.html">View example <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="titles" hidden>
+            <div class="quote-value">US$60</div>
+            <p>Up to three text cards in 15 seconds. Includes a vertical or landscape MP4 and editable Python source.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;service=Motion%20titles%20%C2%B7%20USD%2060">Request a quote <span aria-hidden="true">↗</span></a><a class="quote-demo" href="#motion">View example <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="blender" hidden>
+            <div class="quote-value">US$100</div>
+            <p>Check one Grease Pencil or mesh behavior with a small Blender scene and a repeatable Python test.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;service=Blender%20Geometry%20Nodes%20test%20%C2%B7%20USD%20100">Request a quote <span aria-hidden="true">↗</span></a><a class="quote-demo" href="examples/blender_strokes/preview.png">View example <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="motion" hidden>
+            <div class="quote-value">US$225</div>
+            <p>Check a slipping grip or sliding feet in one GLB, up to two six-second clips. Get four views, frame numbers and measured distances.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;service=3D%20animation%20contact%20check%20%C2%B7%20USD%20225">Request a quote <span aria-hidden="true">↗</span></a><a class="quote-demo" href="https://github.com/jclaragon/tracecraft-code-qa/tree/3b08c482e9ded2683eb3727ead59f231dced731f/examples/racket_study">View example <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="api" hidden>
+            <div class="quote-value">US$500</div>
+            <p>Connect up to three endpoints in one Python or Node.js project. Includes error handling, tests and setup notes. External API fees are separate.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;service=REST%20API%20integration%20%C2%B7%20USD%20500">Request a quote <span aria-hidden="true">↗</span></a><a class="quote-demo" href="https://github.com/jclaragon/tracecraft-code-qa/tree/main/examples/github_issue_digest">View example <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="custom" hidden>
+            <div class="quote-value">By request</div>
+            <p>Describe one outcome and how you would check it. We’ll confirm the scope, price and timing before you commit.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;service=Another%20project">Request a quote <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+        <p class="quote-notice"><strong>GitHub requests are public.</strong> Use fictional data and keep private files and payment details out of the form. If we met on a freelance platform, keep messages and payments there.</p>
+      </div>
+      <div class="quote-pane" lang="es" hidden>
+        <div class="quote-copy">
+          <h2>¿Qué necesitas?</h2>
+          <label for="project-es">Elige un servicio</label>
+          <select id="project-es">
+            <option value="import">Importación de ventas</option>
+            <option value="fix">Corrección de software</option>
+            <option value="subtitles">Sincronización de subtítulos</option>
+            <option value="titles">Títulos animados</option>
+            <option value="blender">Blender y Geometry Nodes</option>
+            <option value="motion">Revisión de contactos en 3D</option>
+            <option value="api">Integración de API REST</option>
+            <option value="custom">Otro proyecto</option>
+          </select>
+          <p>Incluye una revisión. Antes de empezar acordamos el alcance, el plazo y el pago.</p>
+        </div>
+        <div class="quote-detail" aria-live="polite" aria-atomic="true">
+          <div class="quote-offer" data-service="import">
+            <div class="quote-value">US$50</div>
+            <p>Simulo hasta 1,000 ventas ficticias y compruebo si faltan filas o hay duplicados al reiniciar. Recibes una prueba en Python y un informe HTML.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=cotizacion.yml&amp;service=Importaci%C3%B3n%20de%20ventas%20%C2%B7%20USD%2050">Pedir cotización <span aria-hidden="true">↗</span></a><a class="quote-demo" href="examples/sales_replay/check.html">Ver muestra <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="fix" hidden>
+            <div class="quote-value">US$50</div>
+            <p>Corrijo un fallo reproducible en un paquete de Python, JavaScript o TypeScript. Incluye el parche, una prueba de regresión y las instrucciones.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=cotizacion.yml&amp;service=Correcci%C3%B3n%20de%20software%20%C2%B7%20USD%2050">Pedir cotización <span aria-hidden="true">↗</span></a><a class="quote-demo" href="examples/editor_copy/copy-check.png">Ver muestra <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="subtitles" hidden>
+            <div class="quote-value">US$55.56</div>
+            <p>Ajusto una pista SRT en español o inglés con hasta 300 subtítulos y 20 segmentos. Entrego SRT, WebVTT, registro y script. Solo cortes directos.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=cotizacion.yml&amp;service=Sincronizaci%C3%B3n%20de%20subt%C3%ADtulos%20%C2%B7%20USD%2055.56">Pedir cotización <span aria-hidden="true">↗</span></a><a class="quote-demo" href="examples/retime/index.html#es">Ver muestra <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="titles" hidden>
+            <div class="quote-value">US$60</div>
+            <p>Hasta tres tarjetas de texto en 15 segundos. Recibes un MP4 vertical u horizontal y el código editable en Python.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=cotizacion.yml&amp;service=T%C3%ADtulos%20animados%20%C2%B7%20USD%2060">Pedir cotización <span aria-hidden="true">↗</span></a><a class="quote-demo" href="#motion">Ver muestra <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="blender" hidden>
+            <div class="quote-value">US$100</div>
+            <p>Compruebo un comportamiento de Grease Pencil o de una malla con una escena pequeña y una prueba repetible en Python.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=cotizacion.yml&amp;service=Blender%20y%20Geometry%20Nodes%20%C2%B7%20USD%20100">Pedir cotización <span aria-hidden="true">↗</span></a><a class="quote-demo" href="examples/blender_strokes/preview.png">Ver muestra <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="motion" hidden>
+            <div class="quote-value">US$225</div>
+            <p>Reviso si se deslizan las manos o los pies en un GLB con hasta dos clips de seis segundos. Entrego cuatro vistas, fotogramas y distancias medidas.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=cotizacion.yml&amp;service=Revisi%C3%B3n%20de%20contactos%20en%203D%20%C2%B7%20USD%20225">Pedir cotización <span aria-hidden="true">↗</span></a><a class="quote-demo" href="https://github.com/jclaragon/tracecraft-code-qa/tree/3b08c482e9ded2683eb3727ead59f231dced731f/examples/racket_study">Ver muestra <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="api" hidden>
+            <div class="quote-value">US$500</div>
+            <p>Conecto hasta tres endpoints en un proyecto de Python o Node.js. Incluye manejo de errores, pruebas e instrucciones. Las tarifas de la API van aparte.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=cotizacion.yml&amp;service=Integraci%C3%B3n%20de%20API%20REST%20%C2%B7%20USD%20500">Pedir cotización <span aria-hidden="true">↗</span></a><a class="quote-demo" href="https://github.com/jclaragon/tracecraft-code-qa/tree/main/examples/github_issue_digest">Ver muestra <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="quote-offer" data-service="custom" hidden>
+            <div class="quote-value">A cotizar</div>
+            <p>Describe qué resultado buscas y cómo lo comprobarías. Acordaremos el alcance, el precio y el plazo antes de empezar.</p>
+            <div class="quote-actions"><a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=cotizacion.yml&amp;service=Otro%20proyecto">Pedir cotización <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+        <p class="quote-notice"><strong>Las solicitudes de GitHub son públicas.</strong> Usa ejemplos ficticios y omite archivos privados y datos de pago. Si nos conociste en una plataforma de trabajo, mantén allí los mensajes y los pagos.</p>
+      </div>
+      </div>
     </section>
   </main>
   <footer class="shell footer"><span>TraceCraft · Work samples for JCL Aragón</span><a href="https://github.com/jclaragon/tracecraft-code-qa">Source and project notes ↗</a></footer>
   <script src="replay.js" defer></script>
+  <script src="quotes.js" defer></script>
 </body>
 </html>

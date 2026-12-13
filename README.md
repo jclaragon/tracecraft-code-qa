@@ -21,15 +21,23 @@ On the [sales replay panel](https://jclaragon.github.io/tracecraft-code-qa/#repl
 
 ## Project inquiries
 
+[Compare prices and scope](https://jclaragon.github.io/tracecraft-code-qa/#services) · [Cotizar en español](https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=cotizacion.yml)
+
+Usa datos ficticios en los formularios públicos. Si nos conociste en otra plataforma, mantén allí la conversación y los pagos.
+
 For direct inquiries, [describe a similar project](https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml). This form is public. Share only a sanitized example. For work arranged through a freelance platform, keep communication and payment on that platform.
 
 | Scope | USD | Included |
 | --- | ---: | --- |
 | One reproducible software defect | 50 | One package, a focused patch in Python, JavaScript or TypeScript, regression test and run instructions. Target delivery in 24 hours. |
 | Motion titles | 60 | Up to three text cards in 15 seconds, one vertical or landscape MP4 and editable Python source. Target delivery in 48 hours. |
+| Sales import test | 50 | Replay up to 1,000 fictional sales and check for missing or duplicate rows after a restart. Includes a Python test and an HTML report. |
+| Subtitle timing after cuts | 55.56 | One English or Spanish SRT with up to 300 cues and 20 retained sections. Get SRT, WebVTT, a cut log and a script. Straight cuts only. |
+| Blender Geometry Nodes test | 100 | Check one Grease Pencil or mesh behavior with a small Blender scene and a repeatable Python test. |
+| 3D animation contact check | 225 | Check a slipping grip or sliding feet in one GLB, up to two six-second clips. Get four views, frame numbers and measured distances. |
 | One REST integration | 500 | Up to three endpoints in an existing Python or Node.js project, agreed authentication, error handling, tests and setup notes. Schedule by scope. |
 
-One revision is included. Delivery windows start once scope, inputs, access and funding are confirmed. Third-party API charges are separate. One active delivery at a time.
+The forms also accept custom requests. One revision is included for the listed scopes. Delivery windows start once scope, inputs, access and funding are confirmed. Third-party API charges are separate. One active delivery at a time.
 
 ## Local preview
 

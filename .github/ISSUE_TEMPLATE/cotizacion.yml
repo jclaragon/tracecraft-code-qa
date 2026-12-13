@@ -1,0 +1,47 @@
+name: "Cotizar un proyecto"
+description: "Elige un servicio o describe otro proyecto. Formulario público."
+title: "Cotización: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Esta solicitud es pública.** Usa datos ficticios. Omite datos de contacto o de pago, archivos de clientes y contraseñas. Si nos conociste en una plataforma de trabajo, escríbenos allí.
+
+        La cotización es gratuita. El envío crea una solicitud pública en GitHub. Acordaremos alcance, plazo y precio antes de empezar. TraceCraft usa OpenAI Codex.
+  - type: dropdown
+    id: service
+    attributes:
+      label: "Servicio"
+      description: "Elige una opción o selecciona Otro proyecto."
+      options:
+        - "Importación de ventas · USD 50"
+        - "Corrección de software · USD 50"
+        - "Sincronización de subtítulos · USD 55.56"
+        - "Títulos animados · USD 60"
+        - "Blender y Geometry Nodes · USD 100"
+        - "Revisión de contactos en 3D · USD 225"
+        - "Integración de API REST · USD 500"
+        - "Otro proyecto"
+    validations:
+      required: true
+  - type: textarea
+    id: brief
+    attributes:
+      label: "¿Qué resultado necesitas?"
+      description: "Describe qué sucede ahora y qué esperas que cambie. Incluye un ejemplo breve sin información privada."
+      placeholder: "Por ejemplo, al repetir la importación deben quedar tres ventas y conservarse mi nota manual."
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: "Fecha deseada y zona horaria"
+    validations:
+      required: false
+  - type: textarea
+    id: constraints
+    attributes:
+      label: "Formatos, versiones o pruebas"
+      description: "¿Cómo comprobarás el resultado? Indica versiones, formatos o tamaños si son importantes."
+    validations:
+      required: false

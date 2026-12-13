@@ -1,0 +1,29 @@
+#contact [hidden]{display:none!important}
+.quote-head,.quote-actions,#quote-languages{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.quote-head{justify-content:space-between;margin-bottom:22px}
+.quote-head p{margin:0}
+#quote-languages{background:#fff;border:1px solid var(--line);padding:4px;border-radius:10px;gap:4px}
+#quote-languages button{border-radius:7px;padding:11px 16px;font:inherit;font-weight:650;color:var(--green);background:transparent;cursor:pointer;border:0;font-size:14px}
+#quote-languages button[aria-pressed=true]{background:var(--green);color:#fff}
+.quote-pane{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:18px clamp(22px,5vw,68px);align-items:center}
+.quote-copy h2{margin:0 0 24px}
+.quote-copy label{display:block;font-size:14px;font-weight:680;margin-bottom:6px}
+.quote-copy select{background:#fff;color:var(--ink);border:1px solid #85998b;border-radius:8px;font-size:16px;width:100%;padding:13px 9px;line-height:1.5;min-height:48px;cursor:pointer}
+.quote-copy p,.quote-notice,#quote-fallback p{font-size:14px;color:#445b52;line-height:1.62}
+.quote-copy p{max-width:48ch;margin:12px 0 0}
+.quote-notice{margin:0;padding-top:18px;border-top:1px solid var(--line);grid-column:1/-1}
+.quote-detail{background:#fff;border:1px solid var(--line);padding:clamp(20px,3vw,32px);border-radius:18px;box-shadow:0 20px 42px -36px #24433166}
+.quote-value{font-size:clamp(32px,4vw,48px);font-weight:700;letter-spacing:-.045em;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
+.quote-offer p{margin:16px 0 20px;line-height:1.55;max-width:49ch}
+.quote-demo{font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px;font-weight:650}
+#contact button:focus-visible,#contact select:focus-visible{outline:3px solid #aa7000;outline-offset:3px}
+#quote-fallback h2{margin-bottom:15px}
+#quote-fallback p{margin-bottom:12px}
+@media(max-width:760px){
+ .quote-pane{grid-template-columns:minmax(0,1fr)}
+ .quote-copy h2{margin-bottom:15px}
+ .quote-head{margin-bottom:18px}
+ .quote-actions{gap:14px}
+ .quote-actions a.button{font-size:14px;padding:13px 16px}
+}
+@media(max-width:385px){.quote-head{gap:10px}#quote-languages button{padding:10px 12px}.quote-copy select{font-size:15px}.topbar nav{font-size:11px}}
