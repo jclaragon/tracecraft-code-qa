@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Task amounts · SIC read-only sample</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f6f9;color:#162634;font:17px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{max-width:1150px;margin:auto;padding:36px 30px}
+header,section,nav,.entry,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header{font-size:16px;letter-spacing:.04em;font-weight:660}
+header b{display:flex;gap:12px;align-items:center}
+header b::before{content:'';width:21px;height:21px;display:block;background:linear-gradient(135deg,#163e87 0 41%,transparent 42% 55%,#2d72f5 56%);border-radius:5px}
+header span{color:#516574;font:14px ui-monospace,Menlo,monospace}
+h1{margin:31px 0 8px;letter-spacing:-.052em;line-height:1.06;font-size:clamp(36px,4.2vw,58px)}
+p{margin:0 0 21px;color:#485b70}a{color:#194fab;text-underline-offset:3px}
+article{background:white;border:1px solid #d3dfea;border-radius:16px;overflow:hidden}
+nav{padding:15px 23px;border-bottom:1px solid #d3dfea;font-size:15px}
+nav>div{display:flex;gap:3px;border-radius:9px;padding:4px;background:#eef2f7}
+button{font:inherit;font-weight:570;border:0;background:none;color:#364c67;border-radius:6px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{color:#fff;background:#194fac}
+button:hover{box-shadow:0 0 0 1px #194fac}
+#matched{font-weight:650;color:#166452}
+#matched.alert,.notice{color:#864900}
+.line{display:grid;grid-template-columns:12% 23% 20% 22% 23%;align-items:center;padding:16px 23px;border-top:1px solid #e6ebf0}
+.head{background:#f9fafc;border:0;color:#486376;padding-block:12px;font-size:14px;font-weight:620}
+.line strong{font-size:19px}
+.line span:nth-child(3),.line span:nth-child(4){text-align:right;padding-right:34px}
+.tag{border-radius:6px;color:#125e4d;background:#e4f5ed;font-size:14px;display:inline-block;padding:4px 10px;font-weight:620}
+.entry{display:block;text-align:right;font-size:15px}
+.missing{color:#884a00;font-weight:620;font-size:16px}
+#note{margin:0;background:#edf4ff;color:#244672;border-top:1px solid #c9daf6;padding:15px 23px;font-size:16px}
+#note.notice{background:#fff4e0;color:#804100;border-color:#f0d29d}
+footer{font-size:14px;color:#58697c;margin:17px 2px}
+@media(max-width:810px){
+main{padding:24px 16px}header,nav,footer{align-items:flex-start;flex-direction:column;gap:9px}header span{font-size:12px}h1{margin-top:22px}
+nav{padding:14px 12px}nav>div{width:100%;gap:2px}button{font-size:14px;flex:1;padding:9px 2px}
+.line{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px;gap:9px}.head{display:none}
+.line span:nth-child(3),.line span:nth-child(4){padding:0;text-align:left}
+.line span:nth-child(2),.line span:nth-child(4){text-align:right}
+.line span[data-head]::before{content:attr(data-head);font-size:13px;display:block;color:#52647a}
+.entry{grid-column:1/-1;text-align:left;font-size:14px}
+#note{font-size:15px;padding:14px}
+}
+</style>
+<main>
+<header><b>SIC &nbsp;/&nbsp; RECEIPT CHECK</b><span>BASE &nbsp;·&nbsp; SNAPSHOT &nbsp;·&nbsp; 12 DEC 2026</span></header>
+<h1>What was each task worth?</h1>
+<p>Compare the original offer with the funds still held at <a href="https://basescan.org/block/69631678" rel="noreferrer">block 69,631,678</a>. All amounts in USDC.</p>
+<article>
+<nav aria-label="Historical data scenarios">
+<div><button aria-pressed="true">All receipts</button><button aria-pressed="false">Missing #2</button><button aria-pressed="false">Mismatch #2</button></div>
+<span id="matched" role="status"></span></nav>
+<div class="line head"><span>Task</span><span>Status</span><span>Posted</span><span>Remaining</span><span class="entry">Posting receipt</span></div>
+<div id="rows"></div>
+<p id="note" aria-live="polite"></p>
+</article>
+<footer><span>Read-only sample &nbsp;·&nbsp; 23:05:11 UTC &nbsp;·&nbsp; No wallet required</span><span>Base RPC &nbsp;+&nbsp; PublicNode</span></footer>
+</main>
+<script type="application/json" id="data">{
+  "block": 69631678,
+  "hash": "0x21f56ae10f95f0edf32b3af38c7b5ef72ef13ea1ca126e1af56ec8c086a71eeb",
+  "utc": "2026-12-12T23:05:11.000Z",
+  "contract": "0x6a156bb17046cb941b79ac7691b242163f98a472",
+  "chain": 8453,
+  "providers": [
+    "https://mainnet.base.org",
+    "https://base-rpc.publicnode.com"
+  ],
+  "records": [
+    {
+      "id": 1,
+      "task": "0x000000000000000000000000bfca846b085c94c490488d036735ce903da2faaa000000000000000000000000bea03ee7f9fbea92b5443f3deedec2fb7e0c46150000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006b127e60000000000000000000000000000000000000000000000000000000006b127051000000000000000000000000000000000000000000000000000000006b12705200000000000000000000000000000000000000000000000000000000000000320000000000000000000000000000000000000000000000000000000000000005a57b7da32ca17fc41f9008b3dcc3e4ca6901201b8dcae5f2e38c439a12caf2ae14502d3ab34ae28d404da8f6ec0501c6f295f66caa41e122cfa9b1291bc0f9e80000000000000000000000000000000000000000000000000000000000000000",
+      "receipt": {
+        "contract": "0x6a156bb17046cb941b79ac7691b242163f98a472",
+        "tx": "0xa240af38d71b27f58f2142eb972a50d32545d3475e60425283f476dfb201481e",
+        "block": 65900690,
+        "topics": [
+          "0x07de8ee6900cae3cc430b65d983b76e725019e9352ace666ad09cfbafe5c0c96",
+          "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "0x000000000000000000000000bfca846b085c94c490488d036735ce903da2faaa"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000000f4240000000000000000000000000000000000000000000000000000000006b127e60a57b7da32ca17fc41f9008b3dcc3e4ca6901201b8dcae5f2e38c439a12caf2ae0000000000000000000000000000000000000000000000000000000000000032"
+      }
+    },
+    {
+      "id": 2,
+      "task": "0x000000000000000000000000bfca846b085c94c490488d036735ce903da2faaa00000000000000000000000093be7f04de2fd79379f910f598d13e16e5d8e8670000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006b26a3c8000000000000000000000000000000000000000000000000000000006b142ef1000000000000000000000000000000000000000000000000000000006b1501df000000000000000000000000000000000000000000000000000000000000003200000000000000000000000000000000000000000000000000000000000000057e08fd58cf857a7b1fc89d92146bd1f5c4d1fe10ea0d7c8a04ff6a91c47d661a7ff7d7878268920781af7213f65deda0beedab8d3722d47457fbb5977e1a79700000000000000000000000000000000000000000000000000000000000000000",
+      "receipt": {
+        "contract": "0x6a156bb17046cb941b79ac7691b242163f98a472",
+        "tx": "0x8ea6660e0d08eda190e46a6ab3902e4b093d874dcafaf5caca50af816a106bb5",
+        "block": 66472371,
+        "topics": [
+          "0x07de8ee6900cae3cc430b65d983b76e725019e9352ace666ad09cfbafe5c0c96",
+          "0x0000000000000000000000000000000000000000000000000000000000000002",
+          "0x000000000000000000000000bfca846b085c94c490488d036735ce903da2faaa"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000004c4b40000000000000000000000000000000000000000000000000000000006b26a3c87e08fd58cf857a7b1fc89d92146bd1f5c4d1fe10ea0d7c8a04ff6a91c47d661a0000000000000000000000000000000000000000000000000000000000000032"
+      }
+    },
+    {
+      "id": 3,
+      "task": "0x000000000000000000000000bfca846b085c94c490488d036735ce903da2faaa0000000000000000000000001088eb47b6fb18160c68be204c1e628c3fd4e8f10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006b26a3c8000000000000000000000000000000000000000000000000000000006b142ef3000000000000000000000000000000000000000000000000000000006b14dd9600000000000000000000000000000000000000000000000000000000000000320000000000000000000000000000000000000000000000000000000000000005e6cd07275aa1513bea004d3a971a0652227acfefe6e8bdbd258cdc80699fdb9be4dbcc31c33e0d0aee3e2646cb39ef7b598dc3a12b048fa0aa659f9fa911e8610000000000000000000000000000000000000000000000000000000000000000",
+      "receipt": {
+        "contract": "0x6a156bb17046cb941b79ac7691b242163f98a472",
+        "tx": "0xf2904ece68f769d0bb53a7cb348664e84fb78356a2c44dd87f655c85bada3122",
+        "block": 66472377,
+        "topics": [
+          "0x07de8ee6900cae3cc430b65d983b76e725019e9352ace666ad09cfbafe5c0c96",
+          "0x0000000000000000000000000000000000000000000000000000000000000003",
+          "0x000000000000000000000000bfca846b085c94c490488d036735ce903da2faaa"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000004c4b40000000000000000000000000000000000000000000000000000000006b26a3c8e6cd07275aa1513bea004d3a971a0652227acfefe6e8bdbd258cdc80699fdb9b0000000000000000000000000000000000000000000000000000000000000032"
+      }
+    },
+    {
+      "id": 4,
+      "task": "0x000000000000000000000000bfca846b085c94c490488d036735ce903da2faaa0000000000000000000000001088eb47b6fb18160c68be204c1e628c3fd4e8f10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006b26a3c8000000000000000000000000000000000000000000000000000000006b142f0b000000000000000000000000000000000000000000000000000000006b14dd9c0000000000000000000000000000000000000000000000000000000000000032000000000000000000000000000000000000000000000000000000000000000596d16dc3f5e0de0f3b12d13c92e5a1b7f08b078297f161a23640cf8096828bde8e8679e8b33a777af62ce6057d517a34ebfd486c3117fca9b17e0023ea63aa2d0000000000000000000000000000000000000000000000000000000000000000",
+      "receipt": {
+        "contract": "0x6a156bb17046cb941b79ac7691b242163f98a472",
+        "tx": "0x661c151552a7de1215175a13ef5613e76a0a19fe801ffa4c77247318773d868f",
+        "block": 66472498,
+        "topics": [
+          "0x07de8ee6900cae3cc430b65d983b76e725019e9352ace666ad09cfbafe5c0c96",
+          "0x0000000000000000000000000000000000000000000000000000000000000004",
+          "0x000000000000000000000000bfca846b085c94c490488d036735ce903da2faaa"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000004c4b40000000000000000000000000000000000000000000000000000000006b26a3c896d16dc3f5e0de0f3b12d13c92e5a1b7f08b078297f161a23640cf8096828bde0000000000000000000000000000000000000000000000000000000000000032"
+      }
+    }
+  ]
+}
+</script>
+<script>
+'use strict'
+// Focused illustration for W1-1. The sample is a frozen pair of public reads,
+// not a proof of transaction inclusion. There is no live RPC in the browser.
+const BASE = '0x6a156bb17046cb941b79ac7691b242163f98a472'
+const POSTED = '0x07de8ee6900cae3cc430b65d983b76e725019e9352ace666ad09cfbafe5c0c96'
+const STATES = ['None', 'Open', 'Assigned', 'Submitted', 'Disputed', 'Accepted', 'Refunded', 'Resolved', 'Cancelled']
+function decode(value, n) {
+  if (typeof value !== 'string' || value.length !== 2 + 64 * n || !/^0x[0-9a-f]+$/i.test(value)) throw Error('Malformed word data')
+  return value.slice(2).toLowerCase().match(/.{64}/g).map(x => '0x' + x)
+}
+function money(raw) {
+  if (raw === null) return 'Unavailable'
+  const n = BigInt(raw)
+  if (n < 0n) throw Error('Expected an unsigned amount')
+  const fraction = String(n % 1000000n).padStart(6, '0').replace(/0+$/, '').padEnd(2, '0')
+  return String(n / 1000000n) + '.' + fraction
+}
+function describe(row, block) {
+  if (!Number.isSafeInteger(row.id) || row.id <= 0 || !Number.isSafeInteger(block) || block < 1) throw Error('Invalid context')
+  const t = decode(row.task, 11)
+  const state = STATES[Number(BigInt(t[7]))]
+  if (!state || state === 'None') throw Error('No known task')
+  const item = {id:row.id, state, remaining:money(t[2]), posted:null, tx:null, note:'Receipt missing'}
+  const r = row.receipt
+  if (!r) return item
+  try {
+    const e = decode(r.data, 4)
+    if (r.contract?.toLowerCase() !== BASE || !Number.isSafeInteger(r.block) || r.block < 1 || r.block > block ||
+        !/^0x[a-f0-9]{64}$/i.test(r.tx) || !Array.isArray(r.topics) || r.topics.length !== 3 ||
+        r.topics[0] !== POSTED || BigInt(decode(r.topics[1], 1)[0]) !== BigInt(row.id) ||
+        decode(r.topics[2], 1)[0] !== t[0] || e[1] !== t[3] || e[2] !== t[8] || e[3] !== t[6]) {
+      return {...item, note:'Receipt mismatch'}
+    }
+    return {...item, posted:money(e[0]), tx:r.tx, note:'Matched'}
+  } catch {
+    return {...item, note:'Invalid receipt'}
+  }
+}
+if (typeof module !== 'undefined') module.exports = {describe, money, BASE}
+
+
+const data=JSON.parse(document.querySelector('#data').textContent)
+const rows=document.querySelector('#rows'), note=document.querySelector('#note')
+const result=document.querySelector('#matched'), buttons=[...document.querySelectorAll('button')]
+function render(mode){
+  rows.replaceChildren()
+  const records=structuredClone(data.records)
+  if (mode===1) records[1].receipt=null
+  if (mode===2) records[1].receipt=records[2].receipt
+  let count=0
+  for(const row of records){
+    const line=document.createElement('div')
+    line.className='line'
+    try{
+      const t=describe(row,data.block)
+      line.innerHTML='<strong></strong><span><b class="tag"></b></span><span data-head="Posted"></span><span data-head="Remaining"></span><span class="entry"></span>'
+      const [id,status,posted,left,receipt]=line.children
+      id.textContent='#'+t.id
+      status.firstChild.textContent=t.state
+      left.textContent=t.remaining
+      posted.textContent=t.posted ?? 'Unavailable'
+      if(t.tx){
+        count++
+        const a=document.createElement('a')
+        a.textContent=t.tx.slice(0,8)+'…'+t.tx.slice(-4)+' ↗'
+        a.href='https://basescan.org/tx/'+t.tx
+        a.rel='noreferrer'
+        a.setAttribute('aria-label','See the posting transaction for task '+t.id+' on BaseScan')
+        receipt.append(a)
+      }else{
+        posted.className='missing'
+        receipt.classList.add('missing')
+        receipt.textContent=t.note
+      }
+    }catch{line.textContent='Unreadable task'}
+    rows.append(line)
+  }
+  result.textContent=count+' of '+records.length+' receipts matched'
+  note.className=count===records.length?'':'notice'
+  result.className=count===records.length?'':'alert'
+  note.textContent=[
+    'Task #2 originally offered 5.00 USDC. Its remaining balance reached zero after acceptance.',
+    'Simulation · Receipt #2 is missing. The original offer stays unknown. The balance is still available.',
+    'Simulation · Receipt #3 was supplied for task #2. The mismatched amount and link are both withheld.'
+  ][mode]
+  buttons.forEach((el,index)=>el.setAttribute('aria-pressed',String(index===mode)))
+}
+buttons.forEach((el,index)=>el.addEventListener('click',()=>render(index)))
+render(0)
+</script>
+</html>
