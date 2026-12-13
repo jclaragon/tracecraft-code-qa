@@ -1,0 +1,722 @@
+{
+  "summary": {
+    "browser": "158.0.8127.108",
+    "comparison_pairs": 70,
+    "copy_mismatches_before": 8,
+    "copy_mismatches_after": 0,
+    "delete_results_changed": 0,
+    "grew_after_delete": 0,
+    "unique_failing_inputs": [
+      "google.com",
+      "hello world",
+      "*hello*",
+      "https://example.org"
+    ],
+    "synthetic_copy_event": true,
+    "playwright_mouse_and_key_events": true,
+    "live_app": false,
+    "network_requests": 0
+  },
+  "results": [
+    {
+      "mode": "observed",
+      "input": "google.com",
+      "gesture": "double",
+      "key": "Backspace",
+      "selected": "google",
+      "copy_before": "google",
+      "copy_after": "google",
+      "after_key": ".com"
+    },
+    {
+      "mode": "observed",
+      "input": "google.com",
+      "gesture": "double",
+      "key": "Delete",
+      "selected": "com",
+      "copy_before": "com",
+      "copy_after": "com",
+      "after_key": "google."
+    },
+    {
+      "mode": "observed",
+      "input": "hello world",
+      "gesture": "double",
+      "key": "Delete",
+      "selected": "hello",
+      "copy_before": "hello",
+      "copy_after": "hello",
+      "after_key": "world"
+    },
+    {
+      "mode": "observed",
+      "input": "google.com",
+      "gesture": "all",
+      "key": "Backspace",
+      "selected": "google.com",
+      "copy_before": "google.com",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "observed",
+      "input": "hello world",
+      "gesture": "double",
+      "key": "Backspace",
+      "selected": "world",
+      "copy_before": "world",
+      "copy_after": "world",
+      "after_key": "hello"
+    },
+    {
+      "mode": "observed",
+      "input": "test google.com",
+      "gesture": "double",
+      "key": "Backspace",
+      "selected": "com",
+      "copy_before": "com",
+      "copy_after": "com",
+      "after_key": "test google."
+    },
+    {
+      "mode": "observed",
+      "input": "google.com",
+      "gesture": "triple",
+      "key": "Backspace",
+      "selected": "google.com",
+      "copy_before": "google.com",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "observed",
+      "input": "google.com",
+      "gesture": "drag",
+      "key": "Backspace",
+      "selected": "google.com",
+      "copy_before": "google.com",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "double",
+      "key": "Backspace",
+      "selected": "google",
+      "copy_before": "google",
+      "copy_after": "google",
+      "after_key": ".com"
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "double",
+      "key": "Delete",
+      "selected": "com",
+      "copy_before": "com",
+      "copy_after": "com",
+      "after_key": "google."
+    },
+    {
+      "mode": "controlled",
+      "input": "hello world",
+      "gesture": "double",
+      "key": "Delete",
+      "selected": "hello",
+      "copy_before": "hello",
+      "copy_after": "hello",
+      "after_key": "world"
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "all",
+      "key": "Backspace",
+      "selected": "google.com",
+      "copy_before": "google.com",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "hello world",
+      "gesture": "double",
+      "key": "Backspace",
+      "selected": "world",
+      "copy_before": "world",
+      "copy_after": "world",
+      "after_key": "hello"
+    },
+    {
+      "mode": "controlled",
+      "input": "test google.com",
+      "gesture": "double",
+      "key": "Backspace",
+      "selected": "com",
+      "copy_before": "com",
+      "copy_after": "com",
+      "after_key": "test google."
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "triple",
+      "key": "Backspace",
+      "selected": "google.com",
+      "copy_before": "google.com",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "drag",
+      "key": "Backspace",
+      "selected": "google.com",
+      "copy_before": "google.com",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "triple",
+      "key": "Delete",
+      "selected": "google.com",
+      "copy_before": "google.com",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "held",
+      "key": "Backspace",
+      "selected": "google.com",
+      "copy_before": "google",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "held",
+      "key": "Delete",
+      "selected": "google.com",
+      "copy_before": "google",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "immediate",
+      "key": "Backspace",
+      "selected": "google.com",
+      "copy_before": "google.com",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "immediate",
+      "key": "Delete",
+      "selected": "google.com",
+      "copy_before": "google.com",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "google.com",
+      "gesture": "drag",
+      "key": "Delete",
+      "selected": "google.com",
+      "copy_before": "google.com",
+      "copy_after": "google.com",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "hello world",
+      "gesture": "triple",
+      "key": "Backspace",
+      "selected": "hello world",
+      "copy_before": "hello world",
+      "copy_after": "hello world",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "hello world",
+      "gesture": "triple",
+      "key": "Delete",
+      "selected": "hello world",
+      "copy_before": "hello world",
+      "copy_after": "hello world",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "hello world",
+      "gesture": "held",
+      "key": "Backspace",
+      "selected": "hello world",
+      "copy_before": "hello",
+      "copy_after": "hello world",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "hello world",
+      "gesture": "held",
+      "key": "Delete",
+      "selected": "hello world",
+      "copy_before": "hello",
+      "copy_after": "hello world",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "hello world",
+      "gesture": "immediate",
+      "key": "Backspace",
+      "selected": "hello world",
+      "copy_before": "hello world",
+      "copy_after": "hello world",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "hello world",
+      "gesture": "immediate",
+      "key": "Delete",
+      "selected": "hello world",
+      "copy_before": "hello world",
+      "copy_after": "hello world",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "hello world",
+      "gesture": "drag",
+      "key": "Backspace",
+      "selected": "hello world",
+      "copy_before": "hello world",
+      "copy_after": "hello world",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "hello world",
+      "gesture": "drag",
+      "key": "Delete",
+      "selected": "hello world",
+      "copy_before": "hello world",
+      "copy_after": "hello world",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "planets",
+      "gesture": "double",
+      "key": "Backspace",
+      "selected": "planets",
+      "copy_before": "planets",
+      "copy_after": "planets",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "planets",
+      "gesture": "double",
+      "key": "Delete",
+      "selected": "planets",
+      "copy_before": "planets",
+      "copy_after": "planets",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "planets",
+      "gesture": "triple",
+      "key": "Backspace",
+      "selected": "planets",
+      "copy_before": "planets",
+      "copy_after": "planets",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "planets",
+      "gesture": "triple",
+      "key": "Delete",
+      "selected": "planets",
+      "copy_before": "planets",
+      "copy_after": "planets",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "planets",
+      "gesture": "held",
+      "key": "Backspace",
+      "selected": "planets",
+      "copy_before": "planets",
+      "copy_after": "planets",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "planets",
+      "gesture": "held",
+      "key": "Delete",
+      "selected": "planets",
+      "copy_before": "planets",
+      "copy_after": "planets",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "planets",
+      "gesture": "immediate",
+      "key": "Backspace",
+      "selected": "planets",
+      "copy_before": "planets",
+      "copy_after": "planets",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "planets",
+      "gesture": "immediate",
+      "key": "Delete",
+      "selected": "planets",
+      "copy_before": "planets",
+      "copy_after": "planets",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "planets",
+      "gesture": "drag",
+      "key": "Backspace",
+      "selected": "planets",
+      "copy_before": "planets",
+      "copy_after": "planets",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "planets",
+      "gesture": "drag",
+      "key": "Delete",
+      "selected": "planets",
+      "copy_before": "planets",
+      "copy_after": "planets",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "tea",
+      "gesture": "double",
+      "key": "Backspace",
+      "selected": "tea",
+      "copy_before": "tea",
+      "copy_after": "tea",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "tea",
+      "gesture": "double",
+      "key": "Delete",
+      "selected": "tea",
+      "copy_before": "tea",
+      "copy_after": "tea",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "tea",
+      "gesture": "triple",
+      "key": "Backspace",
+      "selected": "tea",
+      "copy_before": "tea",
+      "copy_after": "tea",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "tea",
+      "gesture": "triple",
+      "key": "Delete",
+      "selected": "tea",
+      "copy_before": "tea",
+      "copy_after": "tea",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "tea",
+      "gesture": "held",
+      "key": "Backspace",
+      "selected": "tea",
+      "copy_before": "tea",
+      "copy_after": "tea",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "tea",
+      "gesture": "held",
+      "key": "Delete",
+      "selected": "tea",
+      "copy_before": "tea",
+      "copy_after": "tea",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "tea",
+      "gesture": "immediate",
+      "key": "Backspace",
+      "selected": "tea",
+      "copy_before": "tea",
+      "copy_after": "tea",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "tea",
+      "gesture": "immediate",
+      "key": "Delete",
+      "selected": "tea",
+      "copy_before": "tea",
+      "copy_after": "tea",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "tea",
+      "gesture": "drag",
+      "key": "Backspace",
+      "selected": "tea",
+      "copy_before": "tea",
+      "copy_after": "tea",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "tea",
+      "gesture": "drag",
+      "key": "Delete",
+      "selected": "tea",
+      "copy_before": "tea",
+      "copy_after": "tea",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "*hello*",
+      "gesture": "double",
+      "key": "Backspace",
+      "selected": "hello",
+      "copy_before": "hello",
+      "copy_after": "hello",
+      "after_key": "**"
+    },
+    {
+      "mode": "controlled",
+      "input": "*hello*",
+      "gesture": "double",
+      "key": "Delete",
+      "selected": "hello",
+      "copy_before": "hello",
+      "copy_after": "hello",
+      "after_key": "**"
+    },
+    {
+      "mode": "controlled",
+      "input": "*hello*",
+      "gesture": "triple",
+      "key": "Backspace",
+      "selected": "*hello*",
+      "copy_before": "*hello*",
+      "copy_after": "*hello*",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "*hello*",
+      "gesture": "triple",
+      "key": "Delete",
+      "selected": "*hello*",
+      "copy_before": "*hello*",
+      "copy_after": "*hello*",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "*hello*",
+      "gesture": "held",
+      "key": "Backspace",
+      "selected": "*hello*",
+      "copy_before": "hello",
+      "copy_after": "*hello*",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "*hello*",
+      "gesture": "held",
+      "key": "Delete",
+      "selected": "*hello*",
+      "copy_before": "hello",
+      "copy_after": "*hello*",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "*hello*",
+      "gesture": "immediate",
+      "key": "Backspace",
+      "selected": "*hello*",
+      "copy_before": "*hello*",
+      "copy_after": "*hello*",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "*hello*",
+      "gesture": "immediate",
+      "key": "Delete",
+      "selected": "*hello*",
+      "copy_before": "*hello*",
+      "copy_after": "*hello*",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "*hello*",
+      "gesture": "drag",
+      "key": "Backspace",
+      "selected": "*hello*",
+      "copy_before": "*hello*",
+      "copy_after": "*hello*",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "*hello*",
+      "gesture": "drag",
+      "key": "Delete",
+      "selected": "*hello*",
+      "copy_before": "*hello*",
+      "copy_after": "*hello*",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "https://example.org",
+      "gesture": "double",
+      "key": "Backspace",
+      "selected": "/",
+      "copy_before": "/",
+      "copy_after": "/",
+      "after_key": "https:/example.org"
+    },
+    {
+      "mode": "controlled",
+      "input": "https://example.org",
+      "gesture": "double",
+      "key": "Delete",
+      "selected": "/",
+      "copy_before": "/",
+      "copy_after": "/",
+      "after_key": "https:/example.org"
+    },
+    {
+      "mode": "controlled",
+      "input": "https://example.org",
+      "gesture": "triple",
+      "key": "Backspace",
+      "selected": "https://example.org",
+      "copy_before": "https://example.org",
+      "copy_after": "https://example.org",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "https://example.org",
+      "gesture": "triple",
+      "key": "Delete",
+      "selected": "https://example.org",
+      "copy_before": "https://example.org",
+      "copy_after": "https://example.org",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "https://example.org",
+      "gesture": "held",
+      "key": "Backspace",
+      "selected": "https://example.org",
+      "copy_before": "/",
+      "copy_after": "https://example.org",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "https://example.org",
+      "gesture": "held",
+      "key": "Delete",
+      "selected": "https://example.org",
+      "copy_before": "/",
+      "copy_after": "https://example.org",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "https://example.org",
+      "gesture": "immediate",
+      "key": "Backspace",
+      "selected": "https://example.org",
+      "copy_before": "https://example.org",
+      "copy_after": "https://example.org",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "https://example.org",
+      "gesture": "immediate",
+      "key": "Delete",
+      "selected": "https://example.org",
+      "copy_before": "https://example.org",
+      "copy_after": "https://example.org",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "https://example.org",
+      "gesture": "drag",
+      "key": "Backspace",
+      "selected": "https://example.org",
+      "copy_before": "https://example.org",
+      "copy_after": "https://example.org",
+      "after_key": ""
+    },
+    {
+      "mode": "controlled",
+      "input": "https://example.org",
+      "gesture": "drag",
+      "key": "Delete",
+      "selected": "https://example.org",
+      "copy_before": "https://example.org",
+      "copy_after": "https://example.org",
+      "after_key": ""
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "tracecraft-editor-copy",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@expensify/react-native-live-markdown": "0.1.380",
+    "esbuild": "0.25.12",
+    "expensify-common": "2.0.234",
+    "playwright": "1.55.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native-web": "0.21.4"
+  },
+  "description": "Offline regression check for stale text selection in a browser copy handler",
+  "scripts": {
+    "build": "node build.cjs && node build.cjs --corrected",
+    "test": "npm run build && node observe.cjs && node observe.cjs --corrected && node observe.cjs --controlled && node observe.cjs --controlled --corrected && node compare.cjs"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}
