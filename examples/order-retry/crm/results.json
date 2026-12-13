@@ -1,0 +1,21 @@
+{
+  "version": "17.12",
+  "scope": "Synthetic data. Private socket only. No live CRM or messaging integration.",
+  "checks": [
+    "Duplicate backfill suppressed",
+    "Customer first",
+    "Orders wait while customer in flight",
+    "Eight workers claim two distinct orders",
+    "Operator sees one recoverable failure",
+    "Expired lease recovered",
+    "Late original worker ignored",
+    "Lost confirmation did not duplicate order",
+    "Two retry clicks schedule only one attempt",
+    "Backfill after restart has no work",
+    "All rows sent",
+    "One simulated CRM record per external ID"
+  ],
+  "assumptions": "CRM simulated with unique external IDs. No real customer data or external calls. Simulated crash by expiring a worker lease.",
+  "rows": 3,
+  "workers": 8
+}
