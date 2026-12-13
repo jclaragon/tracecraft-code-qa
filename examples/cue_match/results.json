@@ -1,0 +1,95 @@
+{
+  "target": {
+    "frames": 288,
+    "fps": "24/1",
+    "start_seconds": 0.0,
+    "seconds": 12.0,
+    "picture_cut_frames": [
+      96,
+      192
+    ],
+    "audio_cue_frames": [
+      96,
+      192
+    ],
+    "copied_video_cut_frames": [
+      96,
+      192
+    ],
+    "copied_audio_cue_frames": [
+      96,
+      192
+    ],
+    "same_timeline": true,
+    "unchanged_audio_error_frames": [
+      0,
+      0
+    ],
+    "unchanged_audio_error_ms": [
+      0.0,
+      0.0
+    ]
+  },
+  "control": {
+    "frames": 288,
+    "fps": "24/1",
+    "start_seconds": 0.0,
+    "seconds": 12.0,
+    "picture_cut_frames": [
+      96,
+      192
+    ],
+    "audio_cue_frames": [
+      96,
+      192
+    ],
+    "copied_video_cut_frames": [
+      96,
+      192
+    ],
+    "copied_audio_cue_frames": [
+      96,
+      192
+    ],
+    "same_timeline": true,
+    "unchanged_audio_error_frames": [
+      0,
+      0
+    ],
+    "unchanged_audio_error_ms": [
+      0.0,
+      0.0
+    ]
+  },
+  "recut": {
+    "frames": 288,
+    "fps": "24/1",
+    "start_seconds": 0.0,
+    "seconds": 12.0,
+    "picture_cut_frames": [
+      108,
+      192
+    ],
+    "audio_cue_frames": [
+      108,
+      192
+    ],
+    "copied_video_cut_frames": [
+      96,
+      192
+    ],
+    "copied_audio_cue_frames": [
+      108,
+      192
+    ],
+    "same_timeline": true,
+    "unchanged_audio_error_frames": [
+      12,
+      0
+    ],
+    "unchanged_audio_error_ms": [
+      500.0,
+      0.0
+    ]
+  }
+}
