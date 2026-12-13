@@ -1,0 +1,22 @@
+{
+  "python": "3.9.6",
+  "sqlite": "3.54.0",
+  "synthetic_suppliers": 50000,
+  "checks": 28,
+  "first_page_ids": [
+    1,
+    4,
+    7
+  ],
+  "sample_count": 21,
+  "warmups": 2,
+  "median_ms": {
+    "trigram": 0.0229,
+    "literal_scan": 23.1721
+  },
+  "build_and_insert_ms": 153.98,
+  "query_plan": [
+    "SCAN grams VIRTUAL TABLE INDEX 0:M3",
+    "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+  ]
+}
