@@ -1,0 +1,46 @@
+{
+  "input": "Synthetic office, 300000 3D Gaussians, not a trained scan",
+  "sha256": {
+    "preview_top.jpg": "2696474dc1d69812a53f87db865efc34f8499c82e76b5044346f5da2dea91f54",
+    "preview_angle.jpg": "461eb8ef4649147d8d7933bfb4c134d7005ccaa829281c72c53113a3f01ba50d",
+    "preview.mp4": "9abaa2e0305a298a15e1a2b073a7406a2cb96152541bf13a49d39ca1ae411eea"
+  },
+  "stream": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "avg_frame_rate": "30/1",
+    "duration": "6.000000",
+    "nb_frames": "180"
+  },
+  "faststart": true,
+  "decoded": 180,
+  "unique": 180,
+  "min_sampled_foreground_pct": 11.62,
+  "min_sampled_margin_px": 51,
+  "min_step_rgb_mae": 1.947,
+  "max_step_rgb_mae": 4.247,
+  "last_to_first_rgb_mae": 3.205,
+  "stills_mae": 13.63,
+  "stills_foreground_pct": [
+    23.23,
+    20.57
+  ],
+  "signed_axis_mae": {
+    "x_top": 0.0009,
+    "z_top": 0.001,
+    "x_angle": 0.0011,
+    "z_angle": 0.0011
+  },
+  "wrong_up_mae": 23.68,
+  "rejected_controls": [
+    "background",
+    "freeze",
+    "empty",
+    "truncated",
+    "nan",
+    "zero quaternion",
+    "transparent"
+  ]
+}
