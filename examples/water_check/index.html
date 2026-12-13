@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; object-src 'none'">
+<title>Edge check · Still image analysis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3f0;color:#172e35;font:16px/1.48 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:28px}header,.row,.flex{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}header,.caps{letter-spacing:.065em;font:650 12px/1.5 ui-monospace,Menlo,monospace;text-transform:uppercase}header{border-bottom:1px solid #a9bcb9;padding-bottom:14px;color:#245c5a}h1,h2,p{margin:0}h1{font-size:clamp(32px,4.4vw,57px);line-height:1.09;letter-spacing:-.055em;margin:22px 0 8px}h2{font-size:20px;letter-spacing:-.03em}p{color:#435858;max-width:75ch}.grid{display:grid;grid-template-columns:1.5fr 1fr;margin-top:24px;border-radius:17px;overflow:hidden;background:white;box-shadow:0 5px 28px #14303a0a}.dark{background:#112d36;color:white;padding:26px}.dark p{color:#cadad7;font-size:14px}.dark .caps{color:#96f4d8}#delta{font-size:clamp(46px,6vw,76px);font-weight:630;letter-spacing:-.055em;line-height:1.22;margin-right:7px}.small{font-size:14px;color:#b3c6ca}aside{padding:25px}button,label.upload{display:inline-block;border:1px solid #afc4bc;border-radius:8px;background:#fff;color:#193b3c;padding:10px 12px;font:600 14px/1.15 system-ui;cursor:pointer}button:hover{background:#e7f6f0}button.active,label.upload{background:#155855;border-color:#155855;color:white}button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #f99041;outline-offset:3px}.row{justify-content:flex-start;gap:7px;margin:16px 0}svg{width:100%;height:auto;display:block;margin:12px 0}.field{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:13px}input[type=number]{width:100%;display:block;padding:7px;border-radius:6px;border:1px solid #c4d0c9;background:#f8faf8;font:500 16px system-ui}#photo{display:block;width:100%;height:auto}#target{position:relative;padding:0;cursor:crosshair}#overlay{position:absolute;inset:0;width:100%;height:100%;margin:0;pointer-events:none}#file{position:absolute;clip-path:inset(100%);width:1px}#loaded{margin:20px 0;background:white;border-radius:14px;padding:18px}#status{margin:7px 0;font-size:14px;word-wrap:anywhere}#error{color:#9a362a;font-weight:600}details{margin:20px 0}summary{cursor:pointer;font-weight:650}details p,small{font-size:14px;display:block;color:#496565;margin:8px 0}.note{font-size:14px;margin:12px 0 0}.block{border-top:1px solid #e1e8e6;padding-top:15px;margin-top:14px}.legend{font-size:13px;color:#bdd2d4}.mint{color:#93f4d7}.peach{color:#ffb58e}[hidden]{display:none!important}
+@media(max-width:768px){main{padding:18px 14px}.grid{grid-template-columns:1fr;margin-top:18px}.dark,aside{padding:18px}header{font-size:10px}button,label.upload{font-size:13px;padding:9px}.caps{font-size:11px}}
+</style>
+<main><header><span>Edge check &nbsp; / &nbsp; 01</span><span>Local only · No upload</span></header>
+<h1>How visible is the seam?</h1>
+<p>Measure the difference across a shallow edge. Compare it with two nearby strips in the same frame, then repeat with one setting changed.</p>
+<div class="grid"><section class="dark"><div id="mode" class="caps">Reference · Reported edge</div>
+<div aria-live="polite"><span id="delta"></span><span class="small">median gap / 255</span></div>
+<div id="counts" class="legend"></div>
+<svg id="plot" viewBox="0 0 520 236" role="img" aria-label="Signed brightness difference compared with two parallel control lines"></svg>
+<div class="flex"><span class="mint">● Selected edge</span><span class="peach">● Nearby controls</span></div>
+<p id="describe" class="block"></p></section>
+<aside><h2>Compare the readings</h2>
+<div class="row"><button class="active" id="original">Reported edge</button><button id="control">Other panel</button></div>
+<p class="note">The reference shows measured values from the two panels in the public report. Their locations differ. The two adjacent strips within a panel make a closer comparison.</p>
+<div class="block"><h2>Test your screenshots</h2><small>Choose a PNG or JPEG. It stays in this browser. Two clicks on the image set the endpoints.</small>
+<div class="row"><label class="upload">Choose image<input id="file" type="file" accept="image/png,image/jpeg"></label><button id="csv">Save CSV</button></div></div>
+<div id="error" role="alert"></div><div class="field" id="fields"></div><small>Coordinates start at the top left. Allow 24 pixels above and below the line.</small></aside></div>
+<section id="loaded" hidden><div class="flex"><h2 id="name">Local image</h2><button id="clear">Clear image</button></div><div id="status"></div><div id="target"><canvas id="photo"></canvas><svg id="overlay"></svg></div></section>
+<details><summary>Measurement method and limits</summary>
+<p>Each column uses the median of six luma samples 3–8 pixels above the line minus the median of six below it. A positive reading means the lower strip is darker. The headline is the median of those differences. The two control lines are 16 pixels above and below the selected line. The display uses the same vertical scale for all three bars, with a minimum range of ±50.</p>
+<p>Luma is 0.2126 R + 0.7152 G + 0.0722 B on eight-bit display values. This is an image comparison, not a physical light reading. Antialiasing, compression, light changes and camera motion can affect the result. Use a fixed camera, keep the other settings constant, and compare multiple frames.</p>
+<p>Only the numeric reference readings ship with this page. Load the public report JPEG at 1292 × 1009 for a repeat measurement. Browser decoding may give a slightly different result from FFmpeg.</p>
+</details></main>
+<script>
+const ref=[{"coords":[650,493,777,511],"arr":[{"gap":0.3891,"columns":128,"darker":79},{"gap":41.46825,"columns":128,"darker":128},{"gap":-0.44685,"columns":128,"darker":49}]},{"coords":[414,493,541,511],"arr":[{"gap":2.1713,"columns":128,"darker":121},{"gap":2.6713,"columns":128,"darker":123},{"gap":2.853,"columns":128,"darker":128}]}]
+const $=id=>document.getElementById(id)
+const keys=['x1','y1','x2','y2']
+let source=null,current=null,first=null,filename='',preset=0
+const med=values=>{const a=values.slice().sort((i,j)=>i-j);return (a[(a.length-1)>>1]+a[a.length>>1])/2}
+const fmt=v=>(v>0?'+':'')+v.toFixed(2)
+function readBand(image,coords,shift=0){
+ const [x1,y1,x2,y2]=coords
+ const {width:w,height:h,data}=image
+ if(!coords.every(Number.isInteger)||x1<0||x2>=w||x2-x1<7||Math.min(y1,y2)<24||Math.max(y1,y2)>=h-24)throw Error('Select at least 8 columns from left to right with 24 pixels of clearance.')
+ const yAt=(x,y)=>{let i=4*(x+y*w);if(data[i+3]!==255)throw Error('Use an opaque image in the measured region.');return .2126*data[i]+.7152*data[i+1]+.0722*data[i+2]}
+ const gaps=[]
+ for(let x=x1;x<=x2;x++){
+   const y=Math.round(y1+(y2-y1)*(x-x1)/(x2-x1))+shift
+   const side=sign=>med([3,4,5,6,7,8].map(n=>yAt(x,y+sign*n)))
+   gaps.push(side(-1)-side(1))
+ }
+ return {gap:med(gaps),columns:gaps.length,darker:gaps.filter(t=>t>0).length}
+}
+function render(arr,coords,label){
+ $('error').textContent=''
+ $('csv').disabled=false
+ current={arr,coords}
+ const v=arr[1]
+ $('mode').textContent=label
+ $('delta').textContent=fmt(v.gap)
+ $('counts').textContent=v.darker+' of '+v.columns+' columns are darker below the line'
+ const limit=Math.max(50,Math.ceil(Math.max(...arr.map(q=>Math.abs(q.gap)))/10)*10)
+ let svg=''
+ for(let j=0;j<=4;j++){
+  let x=108+j*84
+  svg+='<path d="M'+x+' 26v181" stroke="'+(j===2?'#e5f6ed':'#3d5961')+'"/><text fill="#bcd3d1" font-size="14" text-anchor="middle" x="'+x+'" y="18">'+((j-2)*limit/2)+'</text>'
+ }
+ for(let j=0;j<3;j++){
+  let y=65+j*56,w=arr[j].gap*168/limit,x=276+Math.min(w,0),color=j===1?'#93f4d7':'#ffb58e'
+  svg+='<rect rx="2" x="'+x+'" y="'+(y-10)+'" width="'+Math.max(.6,Math.abs(w))+'" height="20" fill="'+color+'"/><text font-size="16" y="'+(y+6)+'" fill="#d9e6e7" x="0">'+['16 px up','Edge','16 px down'][j]+'</text><text font-size="16" font-weight="600" x="518" text-anchor="end" y="'+(y+6)+'" fill="'+color+'">'+fmt(arr[j].gap)+'</text>'
+ }
+ $('plot').innerHTML=svg
+ const contrast=Math.max(Math.abs(arr[0].gap),Math.abs(arr[2].gap))
+ $('describe').textContent='The absolute gap at the line is '+Math.abs(v.gap).toFixed(2)+' units. The larger nearby gap is '+contrast.toFixed(2)+'. Compare this pattern with a second frame before attributing it to a setting.'
+ if(source){
+  $('overlay').setAttribute('viewBox','0 0 '+source.width+' '+source.height)
+  $('overlay').innerHTML=[-16,0,16].map(d=>'<line x1="'+coords[0]+'" y1="'+(coords[1]+d)+'" x2="'+coords[2]+'" y2="'+(coords[3]+d)+'" stroke="'+(d?'#ffb58e':'#93f4d7')+'" vector-effect="non-scaling-stroke" stroke-width="2"/>').join('')
+ }
+}
+function fields(a){keys.forEach((k,i)=>$(k).value=a[i])}
+function refresh(){
+ const a=keys.map(k=>$(k).valueAsNumber)
+ try{render([-16,0,16].map(n=>readBand(source,a,n)),a,'Local measurement')}
+ catch(e){$('error').textContent=e.message;$('overlay').innerHTML='';$('csv').disabled=true;$('delta').textContent='—';$('counts').textContent='';$('plot').innerHTML='';$('describe').textContent='';current=null}
+}
+function display(n){
+ preset=n;first=null
+ const x=ref[n]
+ if(source&&(source.width!==1292||source.height!==1009)){
+   fields(x.coords.map((v,i)=>i%2?Math.min(source.height-25,Math.max(24,Math.round(v*source.height/1009))):Math.round(v*source.width/1292)))
+ }else fields(x.coords)
+ $('original').classList.toggle('active',n===0)
+ $('control').classList.toggle('active',n===1)
+ for(let k of keys)$(k).disabled=!source
+ if(source)refresh()
+ else render(x.arr,x.coords,'Reference · '+(n===0?'Reported edge':'Other panel'))
+}
+for(const [i,k] of keys.entries()){
+ const label=document.createElement('label');label.textContent=['Start X','Start Y','End X','End Y'][i]
+ const input=document.createElement('input');input.type='number';input.id=k;input.oninput=refresh
+ label.append(input);$('fields').append(label)
+}
+$('original').onclick=()=>display(0)
+$('control').onclick=()=>display(1)
+$('clear').onclick=()=>{source=null;$('loaded').hidden=true;$('file').value='';$('photo').width=0;$('name').textContent='';display(preset)}
+$('file').onchange=async e=>{
+ let file=e.target.files[0]
+ if(!file)return
+ try{
+  if(!['image/jpeg','image/png'].includes(file.type)||file.size>25000000)throw Error('Use a PNG or JPEG under 25 MB.')
+  const img=await createImageBitmap(file)
+  if(img.width<10||img.height<50||img.width*img.height>20000000){img.close();throw Error('Use a still between 10 × 50 and 20 megapixels.')}
+  const canvas=$('photo'),w=canvas.width=img.width,h=canvas.height=img.height
+  const ctx=canvas.getContext('2d',{willReadFrequently:true})
+  ctx.drawImage(img,0,0);img.close()
+  let prior=source?.width===w&&source?.height===h&&current?current.coords:null
+  source=ctx.getImageData(0,0,w,h)
+  first=null;$('name').textContent=file.name
+  $('loaded').hidden=false;$('status').textContent=w+' × '+h+' · Click the left end of a seam, then its right end.'
+  keys.forEach(k=>$(k).disabled=false)
+  if(prior)fields(prior)
+  else if(w===1292&&h===1009)fields(ref[preset].coords)
+  else fields([0,Math.floor(h/2),w-1,Math.floor(h/2)])
+  if(prior||w!==1292||h!==1009)for(const id of ['original','control'])$(id).classList.remove('active')
+  refresh()
+ }catch(e){$('error').textContent=e.message}
+}
+$('target').onclick=e=>{
+ if(!source)return
+ const rect=$('photo').getBoundingClientRect()
+ const xy=[Math.floor((e.clientX-rect.left)*source.width/rect.width),Math.floor((e.clientY-rect.top)*source.height/rect.height)]
+ if(!first){first=xy;$('status').textContent='Start ('+xy.join(', ')+'). Now click the other end.';return}
+ for(const id of ['original','control'])$(id).classList.remove('active')
+ fields(first[0]<xy[0]?[...first,...xy]:[...xy,...first]);first=null
+ $('status').textContent='Two clicks select another line. The other two guides are controls.'
+ refresh()
+}
+$('csv').onclick=()=>{
+ if(!current)return
+ const rows=['x1,y1,x2,y2,shift_px,median_gap,darker_columns,total_columns',...current.arr.map((q,i)=>[...current.coords,(i-1)*16,q.gap,q.darker,q.columns].join(','))]
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}))
+ a.download='edge-check.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+display(0)
+</script></html>
