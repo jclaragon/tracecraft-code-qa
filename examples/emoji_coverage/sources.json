@@ -1,0 +1,54 @@
+[
+  {
+    "repository": "pebble-dev/pebble-firmware",
+    "ref": "d8fd0b756854ba88bd4fc6040b8a827fe3cd9429",
+    "files": [
+      {
+        "height": 14,
+        "sha": "01ec785ccbcfa57943a8414adb155f7e95d0779b",
+        "path": "resources/normal/base/pbf/EMOJI_14.pbf"
+      },
+      {
+        "height": 18,
+        "sha": "29c8824bcedd8e941c3d46dbf474548e03a647af",
+        "path": "resources/normal/base/pbf/EMOJI_18.pbf"
+      },
+      {
+        "height": 24,
+        "sha": "2c9116b8452eed852cc0afcd554eb673fad7f8a1",
+        "path": "resources/normal/base/pbf/EMOJI_24.pbf"
+      },
+      {
+        "height": 28,
+        "sha": "35838095ba0291f9d1997f89ac73753e9002932e",
+        "path": "resources/normal/base/pbf/EMOJI_28.pbf"
+      }
+    ]
+  },
+  {
+    "repository": "coredevices/PebbleOS",
+    "ref": "3b8ed309a29a2dc0998d675664b5c77d99b3e901",
+    "files": [
+      {
+        "height": 14,
+        "sha": "59b619e416edceee69d3c6fc61ccf12c9afa9694",
+        "path": "pebble/resources/normal/base/pbf/EMOJI_14.pbf"
+      },
+      {
+        "height": 18,
+        "sha": "0b7b911969b315cf03bf587f60dfdc06e9c00b79",
+        "path": "pebble/resources/normal/base/pbf/EMOJI_18.pbf"
+      },
+      {
+        "height": 24,
+        "sha": "4d8006fd74b68b240b25791676946b12d8b1ac43",
+        "path": "pebble/resources/normal/base/pbf/EMOJI_24.pbf"
+      },
+      {
+        "height": 28,
+        "sha": "e54395c49d1c7b370c93831518c537743a7bbb7c",
+        "path": "pebble/resources/normal/base/pbf/EMOJI_28.pbf"
+      }
+    ]
+  }
+]
