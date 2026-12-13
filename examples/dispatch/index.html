@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadside | Location search demo</title>
+<style>*{box-sizing:border-box}body{max-width:900px;margin:auto;background:#eff4f1;color:#102f33;font:16px system-ui;padding:4vw}header{letter-spacing:.15em;font-weight:700;color:#17655c}h1{font-size:clamp(26px,5vw,44px);margin:.45em 0}form{display:flex;gap:6px;margin:12px 0}button,input{padding:13px;border-radius:8px;font:inherit}input{flex:1;min-width:0;border:1px solid #759191}button{background:#175d55;color:white;border:none;cursor:pointer}svg{width:100%;background:#102f33;border-radius:14px;cursor:crosshair;display:block}text{fill:white;font-size:14px;font-family:system-ui;paint-order:stroke;stroke:#102f33;stroke-width:4px}article{display:flex;justify-content:space-between;gap:8px;background:white;padding:15px;border-bottom:1px solid #ddd}article:first-of-type{border-left:6px solid #e6a128}small{display:block;line-height:1.5}#notice{margin:14px 0;font-weight:600}</style>
+<header>ROADSIDE / TRAINING MODE</header><h1>Find a nearby tyre crew</h1>
+<small>Try Gqeberha, Port Elizabeth, coordinates or a Google Maps link containing coordinates. Tap a road junction to move the incident.</small>
+<form><input aria-label="Location" value="Port Elizabeth" required><button>Locate</button></form>
+<svg viewBox="0 0 500 280" role="img" aria-label="Schematic road network. Orange indicates the shortest route to a crew."></svg>
+<div aria-live="polite"><div id="notice"></div><section></section></div>
+<p>Demo only. Fictional roads, crews and travel times near Gqeberha. Distances follow the sample road network from the nearest junction. No live traffic or dispatch. All searches stay on this device.</p>
+<script>
+const points=[[55,45],[170,45],[285,45],[400,45],[55,140],[170,140],[285,140],[400,140],[55,235],[170,235],[285,235],[400,235]]
+const roads=[[0,1,4],[1,2,5],[2,3,4],[0,4,3],[1,5,4],[3,7,3],[4,5,5],[5,9,4],[6,7,5],[6,10,4],[7,11,3],[8,9,5],[9,10,4],[10,11,5],[4,8,4]]
+const crews=[[0,'West'],[3,'East'],[6,'Central'],[8,'South'],[11,'Bay']]
+const el=s=>document.querySelector(s),svg=el('svg'),field=el('input')
+function show(start){
+let d=points.map(()=>Infinity),prev=[],q=new Set(points.keys());d[start]=0
+while(q.size){
+let i=[...q].sort((a,b)=>d[a]-d[b])[0];q.delete(i)
+for(let [a,b,w] of roads){if(a!==i&&b!==i)continue;let j=a===i?b:a;if(d[i]+w<d[j]){d[j]=d[i]+w;prev[j]=i}}}
+let top=crews.slice().sort(([a],[b])=>d[a]-d[b]||a-b).slice(0,3)
+let path=[];for(let i=top[0][0];i!==undefined;i=prev[i])path.push(points[i])
+let [x,y]=points[start]
+svg.innerHTML=roads.map(([a,b])=>'<polyline points="'+points[a]+' '+points[b]+'" stroke="#507577" stroke-width="8"/>').join('')+'<polyline points="'+path.join(' ')+'" fill="none" stroke="#ffc25a" stroke-width="8"/>'+points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="#bcdfda"/>').join('')+crews.map(([i,n])=>'<text x="'+(points[i][0]-15)+'" y="'+(points[i][1]-17)+'">'+n+'</text>').join('')+'<circle cx="'+x+'" cy="'+y+'" r="11" fill="#ffb44c" stroke="white" stroke-width="3"/>'
+el('#notice').textContent='Gqeberha • Junction '+(start+1)+' / Top 3 by road distance'
+el('section').innerHTML=top.map(([i,n],k)=>'<article><b>'+(k+1)+' · '+n+'</b><span>'+d[i]+' km · '+Math.round(d[i]*1.5)+' min</span></article>').join('')
+}
+function coords(i){return [(-33.96-(points[i][1]-140)/3000).toFixed(5),(25.60+(points[i][0]-170)/3000).toFixed(5)]}
+svg.onclick=e=>{let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()),dist=([x,y])=>Math.hypot(x-p.x,y-p.y),i=points.map((_,j)=>j).sort((a,b)=>dist(points[a])-dist(points[b]))[0];field.value=coords(i).join(', ');show(i)}
+el('form').onsubmit=e=>{e.preventDefault();let s=field.value.trim()
+if(/^(port elizabeth|gqeberha)$/i.test(s))return show(5)
+let m=s.replace(/%2c/ig,',').match(/(?:^|@|[?&](?:q|query)=)(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)(?=$|[,&#])/)
+if(m&&Math.abs(+m[1]+33.96)<.06&&Math.abs(+m[2]-25.6)<.10){
+let delta=i=>Math.hypot(coords(i)[0]-m[1],(coords(i)[1]-m[2])*.83)
+return show([...points.keys()].sort((a,b)=>delta(a)-delta(b))[0])}
+el('#notice').textContent='Outside the demo area or unsupported location. Try -33.96, 25.60.';el('section').replaceChildren();svg.replaceChildren()}
+show(5)
+</script></html>
