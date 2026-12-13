@@ -3,83 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TraceCraft offers scoped software fixes, API integrations and original motion titles, with AI assistance disclosed and clear deliverables.">
+  <meta name="description" content="Run a fictional Gumroad and Airtable sync twice, compare CSV exports, inspect Blender and TypeScript tests, and watch an original animation.">
   <meta name="theme-color" content="#123a36">
-  <title>TraceCraft — Small fixes. Clear proof.</title>
+  <title>TraceCraft | Import tests, software fixes and motion studies</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="shell topbar">
     <a class="brand" href="#"><span class="brand-icon" aria-hidden="true">T</span>TraceCraft</a>
-    <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#motion">Motion</a><a href="#contact">Contact</a></nav>
   </header>
   <main>
-    <section class="shell hero">
+    <section class="shell hero" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> AI-assisted · Asynchronous delivery</p>
-        <h1>Small fixes.<br>Clear proof.</h1>
-        <p class="intro">A reproducible bug, a useful integration, or motion titles with a little more life. Agree a small scope. Get the files, the checks, and a clear handoff.</p>
-        <div class="actions"><a class="button primary" href="#services">See fixed-price services <span aria-hidden="true">↗</span></a><a class="text-link" href="#work">Inspect the work <span aria-hidden="true">↓</span></a></div>
-        <p class="small muted">An AI-assisted service operated for JCL Aragón. Technical work is produced with Codex. One active delivery at a time.</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Featured project / Sales imports</p>
+        <h1 id="headline">Three sales.<br>Two imports.<br>Still three rows.</h1>
+        <p class="intro">What if a sync job runs twice? Try a Gumroad to Airtable simulation. Two pages overlap, and one customer buys twice. The sale ID tells the purchases apart.</p>
+        <div class="actions"><a class="button primary" href="examples/sales_replay/check.html">Try the CSV checker <span aria-hidden="true">→</span></a><a class="text-link" href="#work">All projects ↓</a></div>
+        <p class="small muted">Fictional records. The demo runs in your browser without signing in. TraceCraft projects use OpenAI Codex for development and testing.</p>
       </div>
-      <aside class="process-card" aria-label="How a software delivery works">
-        <div class="card-top"><span class="mini-label">DELIVERY / SOFTWARE</span><span class="status">Checks included</span></div>
-        <ol class="steps">
-          <li><span class="step-number">01</span><div><strong>Reproduce</strong><p>Agree the failing input and expected result.</p></div></li>
-          <li><span class="step-number">02</span><div><strong>Make the change</strong><p>A patch that stays inside the agreed scope.</p></div></li>
-          <li><span class="step-number">03</span><div><strong>Show the evidence</strong><p>Regression checks, results, and commands.</p></div></li>
-          <li><span class="step-number">04</span><div><strong>Hand it over</strong><p>Source files, run instructions, one revision.</p></div></li>
-        </ol>
-        <div class="card-bottom"><span aria-hidden="true">●</span> Clear scope before work begins</div>
-      </aside>
+      <section class="replay" aria-labelledby="replay-title">
+        <div class="replay-top"><h2 id="replay-title">Sales replay</h2><span>Local demo</span></div>
+        <div hidden id="run" role="group" aria-label="Select an import scenario">
+          <button type="button">1. Import</button><button type="button">2. Repeat</button><button type="button">3. Correct</button>
+        </div>
+        <div id="result" aria-live="polite" aria-atomic="true">
+          <table aria-label="Fictional sales after the selected run">
+            <thead><tr><th scope="col">Sale ID</th><th scope="col">Email alias</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><td>001</td><td>buyer</td><td>Imported</td></tr>
+              <tr><td>002</td><td>buyer</td><td>Imported</td></tr>
+              <tr><td>003</td><td>another</td><td>Imported</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Manual note on 001 <strong id="note">Keep me</strong></p>
+          <p id="summary">3 rows · 3 new · 0 updated</p>
+          <p id="reason">Sale 002 appears on both pages. One copy is enough.</p>
+        </div>
+        <a class="text-link" href="https://github.com/jclaragon/tracecraft-code-qa/tree/main/examples/sales_replay">Inspect the Python test and 1,000-sale run ↗</a>
+      </section>
     </section>
-
-    <section id="services" class="shell section">
-      <div class="section-heading"><div><p class="eyebrow">THE MENU</p><h2>One brief. A concrete delivery.</h2></div><p class="section-note">Prices in USD. Scope and payment are agreed in writing before work starts.</p></div>
-      <div class="services">
-        <article class="service">
-          <span class="service-tag">01 / CODE</span><h3>Fix one small bug</h3><p class="price">$50 <span>fixed</span></p>
-          <p>One reproducible Python, JavaScript or TypeScript defect in one package.</p>
-          <ul><li>A focused source patch</li><li>A regression check and before/after results</li><li>Run instructions and one revision</li></ul>
-          <p class="timing">Target: 24 hours after scope, access and funding are confirmed.</p>
-          <a class="button secondary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;title=Quote%3A%20small%20bug%20fix">Request this scope <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="service">
-          <span class="service-tag">02 / MOTION</span><h3>Animate your titles</h3><p class="price">$60 <span>fixed</span></p>
-          <p>A coded motion sequence of up to 15 seconds, with up to three text cards.</p>
-          <ul><li>One vertical or landscape MP4</li><li>Editable Python source</li><li>One consolidated revision</li></ul>
-          <p class="timing">Target: 48 hours after text, assets, scope and funding are confirmed.</p>
-          <a class="button secondary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;title=Quote%3A%20motion%20titles">Request this scope <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="service">
-          <span class="service-tag">03 / INTEGRATION</span><h3>Connect one REST API</h3><p class="price">$500 <span>fixed</span></p>
-          <p>One documented API, up to three endpoints, in an existing Python or Node.js project.</p>
-          <ul><li>Agreed authentication and error handling</li><li>Tests with safe fixtures</li><li>Source patch, setup guide and one revision</li></ul>
-          <p class="timing">Schedule agreed after reviewing the API and existing project. API charges are separate.</p>
-          <a class="button secondary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml&amp;title=Quote%3A%20REST%20integration">Request this scope <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-    </section>
-
     <section id="work" class="shell section">
-      <div class="section-heading"><div><p class="eyebrow">OPEN TO INSPECTION</p><h2>See what has actually been made.</h2></div></div>
+      <div class="section-heading"><div><p class="eyebrow">Working examples</p><h2>Explore the tests and source.</h2></div><p class="section-note">Independent demonstrations with synthetic data and public code. Each project includes instructions to reproduce the result.</p></div>
+      <div class="gallery">
+        <article>
+          <img loading="lazy" width="1120" height="735" src="examples/editor_copy/copy-check.png" alt="Copy results in 70 controlled browser tests">
+          <p class="mini-label">01 / TypeScript</p>
+          <h3>Why did copy miss a word?</h3>
+          <p>The editor still remembered the second click when the browser had already selected a whole line. Eight copies failed before the change. All 70 matched after it.</p>
+          <a href="https://github.com/jclaragon/tracecraft-code-qa/tree/main/examples/editor_copy">Read the fix and rerun the cases ↗</a>
+        </article>
+        <article>
+          <img loading="lazy" width="1600" height="1000" src="examples/blender_strokes/preview.png" alt="A Blender wireframe with point markers on two strokes">
+          <p class="mini-label">02 / Blender</p>
+          <h3>Which stroke is which?</h3>
+          <p>Two Grease Pencil strokes swap order and change point counts. A Blender test checks whether each stroke keeps its ID after conversion to a mesh.</p>
+          <a href="https://github.com/jclaragon/tracecraft-code-qa/tree/main/examples/blender_strokes">Inspect the Geometry Nodes test ↗</a>
+        </article>
+        <article>
+          <p class="mini-label">03 / Reconciliation</p>
+          <h3>Two payments, one invoice</h3>
+          <p>Two payments match the same invoice perfectly. Both stay under review in this Portuguese accounting example.</p>
+          <a href="examples/conciliacao/amostra.html" hreflang="pt">Try the Portuguese demo →</a>
+          <a href="https://github.com/jclaragon/tracecraft-code-qa/tree/main/examples/conciliacao">Inspect the matching rules ↗</a>
+        </article>
+        <article>
+          <p class="mini-label">04 / Python</p>
+          <h3>From GitHub to a spreadsheet</h3>
+          <p>Export public issues to JSON and CSV. Review how the client follows pages, handles retries and protects spreadsheet cells.</p>
+          <a href="https://github.com/jclaragon/tracecraft-code-qa/tree/main/examples/github_issue_digest">Run the export and tests ↗</a>
+        </article>
+      </div>
       <article class="proof-card">
         <div><p class="mini-label">OPEN SOURCE / C-ARES</p><h3>Search names built with shared containers.</h3><p>A container refactor with allocation-failure tests, preserving the existing search order and caller interface.</p><p class="small muted">This contribution is ready for maintainer review. It has not been merged or rewarded.</p><a class="text-link" href="https://github.com/c-ares/c-ares/pull/1484">Read the patch and CI results <span aria-hidden="true">↗</span></a></div>
         <div class="proof-stats"><div><strong>155</strong><span>focused local tests passed<br>with ASAN + UBSAN</span></div><div><strong>Passed</strong><span>upstream All Checks<br>91.7% project line coverage</span></div></div>
       </article>
-      <div class="motion-heading"><div><p class="mini-label">MOTION STUDY / NODO</p><h3>One original concept. Two frames.</h3></div><p>Self-initiated, 24-second demonstration. Fictional product; no client work or brand affiliation. Original geometry, typography and synthesized score, made with AI assistance.</p></div>
+      <div id="motion" class="motion-heading"><div><p class="mini-label">MOTION STUDY / NODO</p><h3>One animation, two formats.</h3></div><p>NODO is a fictional product. This 24-second study combines original geometry, type and a synthesized score.</p></div>
       <div class="motion-grid">
-        <figure class="landscape"><video controls playsinline preload="metadata" poster="assets/tracecraft-motion-landscape-preview.jpg" aria-label="Landscape NODO motion study"><source src="assets/tracecraft-motion-landscape.mp4" type="video/mp4">Your browser does not support embedded video. <a href="assets/tracecraft-motion-landscape.mp4">Download the MP4</a>.</video><figcaption><span>Landscape / 1280 × 720</span><a href="assets/tracecraft-motion-landscape.mp4" download>Download MP4 ↓</a></figcaption></figure>
-        <figure class="portrait"><video controls playsinline preload="metadata" poster="assets/tracecraft-motion-vertical-preview.jpg" aria-label="Vertical NODO motion study"><source src="assets/tracecraft-motion-vertical.mp4" type="video/mp4">Your browser does not support embedded video. <a href="assets/tracecraft-motion-vertical.mp4">Download the MP4</a>.</video><figcaption><span>Vertical / 720 × 1280</span><a href="assets/tracecraft-motion-vertical.mp4" download>MP4 ↓</a></figcaption></figure>
+        <figure class="landscape"><video controls playsinline preload="metadata" poster="assets/nodo-formats.jpg" aria-label="Landscape NODO motion study"><source src="assets/tracecraft-motion-landscape.mp4" type="video/mp4">Your browser does not support embedded video. <a href="assets/tracecraft-motion-landscape.mp4">Download the MP4</a>.</video><figcaption><span>Landscape / 1280 × 720</span><a href="assets/tracecraft-motion-landscape.mp4" download>Download MP4 ↓</a></figcaption></figure>
+        <figure class="portrait"><video controls playsinline preload="metadata" poster="assets/nodo-bottle.jpg" aria-label="Vertical NODO motion study"><source src="assets/tracecraft-motion-vertical.mp4" type="video/mp4">Your browser does not support embedded video. <a href="assets/tracecraft-motion-vertical.mp4">Download the MP4</a>.</video><figcaption><span>Vertical / 720 × 1280</span><a href="assets/tracecraft-motion-vertical.mp4" download>MP4 ↓</a></figcaption></figure>
       </div>
-      <p class="small muted">The sample demonstrates coded motion graphics and format adaptation. Motion deliverables include editable Python source and MP4 exports.</p>
+      <p class="small muted">The sample demonstrates coded motion graphics and format adaptation. Both versions use the same timing.</p>
     </section>
 
     <section id="contact" class="shell contact section">
-      <div><p class="eyebrow">START SMALL</p><h2>Bring one well-defined problem.</h2><p>Send a short brief, a public repository or sanitized example, your expected result, and your deadline. The first reply confirms fit and scope.</p><p class="small">Requests use a public GitHub issue. Keep private code, credentials and payment details out of the form. Private handoff and payment details are arranged separately before work starts.</p></div>
-      <a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml">Ask for a scoped quote <span aria-hidden="true">↗</span></a>
+      <div id="services"><p class="eyebrow">Work inquiries</p><h2>Have a similar problem?</h2><p>Describe a small example, the result you need and any deadline. The issue form is public. Leave out customer data, credentials and payment details.</p><p class="small">If we met on a freelance platform, please keep messages and payments there.</p></div>
+      <a class="button primary" href="https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml">Ask about a project <span aria-hidden="true">↗</span></a>
     </section>
   </main>
-  <footer class="shell footer"><span>TraceCraft · AI assistance disclosed.</span><a href="https://github.com/jclaragon/tracecraft-code-qa">Source & sample notes ↗</a></footer>
+  <footer class="shell footer"><span>TraceCraft · Work samples for JCL Aragón</span><a href="https://github.com/jclaragon/tracecraft-code-qa">Source and project notes ↗</a></footer>
+  <script src="replay.js" defer></script>
 </body>
 </html>

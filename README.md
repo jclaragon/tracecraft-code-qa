@@ -1,25 +1,36 @@
 # TraceCraft work samples
 
-A public portfolio for scoped AI-assisted software and motion work operated for JCL Aragón. Technical production uses OpenAI Codex. There are no paid-client or merged-upstream claims here.
+[Open the interactive portfolio](https://jclaragon.github.io/tracecraft-code-qa/) or open `index.html` locally. These are independent examples prepared for JCL Aragón with OpenAI Codex. The demos use fictional records, local files and public code. They require no client credentials.
 
-The c-ares contribution linked on the page is ready for maintainer review. Its local tests and upstream CI passed. Acceptance and any reward remain pending.
+## Try a sales import twice
 
-The NODO videos are original, self-initiated 24-second studies in landscape and vertical formats. NODO is a fictional geometric bottle, not a client or brand endorsement. Artwork, copy and synthesized score were created with AI assistance. They use no client footage, stock video, voice clone or private project materials. No image/video generation credits were spent. Outputs are H.264/AAC at 24fps, 1280×720 and 720×1280.
+On the [sales replay panel](https://jclaragon.github.io/tracecraft-code-qa/#replay-title), select **Repeat**. The second import keeps three rows even though sale 002 occurs twice and the same customer made two different purchases. Select **Correct** to update one buyer email and check the manual note. The three scenarios mirror [the Python fixture](examples/sales_replay/replay.py).
 
-The page is static HTML/CSS, without trackers, external fonts or a backend. Serve it locally with `python3 -m http.server 8765` in this folder, or publish the main branch root with GitHub Pages. `.nojekyll` keeps the static files unchanged.
+[Inspect the replay and recovery tests](examples/sales_replay/README.md) or [compare two CSV exports](https://jclaragon.github.io/tracecraft-code-qa/examples/sales_replay/check.html). Use the fictional examples first. The checker compares sale IDs in browser memory. A separate local test simulates a lost response midway through importing 1,000 fictional sales. It uses SQLite to model the destination. Live Airtable and Gumroad accounts are outside the simulation.
 
-Work requests go through the public GitHub issue form. They are inquiries, not paid contracts. Scope, access, payment and private handoff are agreed before work starts. The listed fixed-price services include one revision and one active delivery at a time. No revenue is represented by this portfolio itself.
+## Reproduce a result
 
-Website code and original sample assets are MIT licensed.
+| Project | What to check |
+| --- | --- |
+| [Browser selection](examples/editor_copy/README.md) | Reproduce eight copy errors and compare 70 cases after the change. |
+| [Grease Pencil](examples/blender_strokes/README.md) | Follow stroke IDs when two Blender strokes trade places and become meshes. |
+| [Bank reconciliation](examples/conciliacao/README.md) | Review ambiguous payments in a Portuguese-language example. |
+| [Issue digest](examples/github_issue_digest/README.md) | Export public GitHub issues to JSON and CSV using Python. |
+| [c-ares contribution](https://github.com/c-ares/c-ares/pull/1484) | Inspect allocation-failure tests and upstream CI. Maintainer review is pending. |
+| [Motion study](https://jclaragon.github.io/tracecraft-code-qa/#motion) | Watch the same original animation at 1280 × 720 and 720 × 1280. NODO is a fictional product. |
 
-## Runnable API integration sample
+## Project inquiries
 
-[GitHub issue digest](examples/github_issue_digest/README.md) is an original Python client that exports public GitHub issues to JSON and spreadsheet-safe CSV, with bounded pagination/retries, response validation and an explicit run report. Its 14 offline tests passed; an unauthenticated live check read two pages and exported six issues, with the page cap disclosed. This is self-initiated sample work and represents no paid order.
+For direct inquiries, [describe a similar project](https://github.com/jclaragon/tracecraft-code-qa/issues/new?template=work-request.yml). This form is public. Share only a sanitized example. For work arranged through a freelance platform, keep communication and payment on that platform.
 
-## Bank reconciliation sample
+| Scope | USD | Included |
+| --- | ---: | --- |
+| One reproducible software defect | 50 | One package, a focused patch in Python, JavaScript or TypeScript, regression test and run instructions. Target delivery in 24 hours. |
+| Motion titles | 60 | Up to three text cards in 15 seconds, one vertical or landscape MP4 and editable Python source. Target delivery in 48 hours. |
+| One REST integration | 500 | Up to three endpoints in an existing Python or Node.js project, agreed authentication, error handling, tests and setup notes. Schedule by scope. |
 
-[Review eight fictional payments in Portuguese](examples/conciliacao/README.md). Two payments compete for the same invoice. The offline Python example flags both for review even though both score 100 points. The local report includes filters and one unsent draft. The example uses synthetic data throughout.
+One revision is included. Delivery windows start once scope, inputs, access and funding are confirmed. Third-party API charges are separate. One active delivery at a time.
 
-## Sales import acceptance check
+## Local preview
 
-[Run a repeat-import test](examples/sales_replay/README.md) using synthetic Gumroad sales and a simulated Airtable table. Replaying two overlapping pages preserves three distinct sales and keeps a manually added note intact.
+Run `python3 -m http.server 8765 --bind 127.0.0.1` at the repository root and open [the local preview](http://127.0.0.1:8765/). The site uses static HTML, CSS, JavaScript and local media. The source code and original sample assets are MIT licensed.
