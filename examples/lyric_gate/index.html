@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lyric cue rehearsal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101415;color:#f3f1e9;font:16px/1.5 system-ui,sans-serif}main{width:min(960px,93vw);margin:5vh auto}
+header,.row,.top,.commands{display:flex;align-items:center;justify-content:space-between;gap:12px}
+small,.mono,li,button{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.05em}small,.mono{color:#abb9b9}
+header{border-bottom:1px solid #384244;padding-bottom:14px}header small:first-child{color:#c7e8d6}
+h1{font-size:clamp(33px,5.3vw,60px);line-height:1.08;letter-spacing:-.045em;margin:27px 0 12px}
+p{color:#bfcbcb;max-width:760px;margin:0 0 24px}section{display:grid;grid-template-columns:1fr 1.08fr;gap:18px}
+article{padding:24px;border:1px solid #364144;background:#191f20;border-radius:17px}button{font-size:14px;letter-spacing:.02em;cursor:pointer;border-radius:8px;border:1px solid #526063;padding:14px 11px;color:inherit;background:#2a3334}
+button:hover{background:#3a494b}button:focus-visible,input:focus-visible{outline:3px solid #eecc87;outline-offset:3px}button:active{transform:translateY(1px)}
+.commands{margin:18px 0}.commands button{flex:1}.commands #allow{background:#ccead7;color:#163125}
+#key{margin:18px auto;display:grid;place-content:center;text-align:center;width:min(200px,90%);aspect-ratio:1;border-radius:22px;outline:7px solid #0d1112;border:2px solid #ffffff4a;color:#271410;box-shadow:inset 0 -9px 15px #0001}
+[data-status=HOLD]{background:#ff8576}[data-status=PASS]{background:#8ae5ae}[data-status=UNKNOWN]{background:#ffd485}
+strong{font-size:34px;letter-spacing:-.04em}#key .mono{color:inherit}
+label{font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px}input{accent-color:#ffba60;width:18px;height:18px}
+#cue{width:100%;text-align:left;background:#e7eef0;color:#131918;display:flex;justify-content:space-between;margin:18px 0 17px}
+#count{font-variant-numeric:tabular-nums;letter-spacing:-.055em;font-size:64px;line-height:1;margin:10px 0}
+ol{padding:0;list-style:none;min-height:158px;margin:14px 0 0}li{padding:8px 0;border-top:1px solid #343e40;display:flex;justify-content:space-between;color:#b9c7c9}li:first-child{color:#fcfcf7}
+footer{margin:20px 0;color:#a7b7b9;font-size:14px}#reset{border:none;background:transparent;color:#dfe9e7;text-decoration:underline;padding:5px}
+@media(max-width:670px){section{grid-template-columns:1fr}article{padding:18px}main{margin:20px auto}#key{width:150px}header small{font-size:10px}}
+</style></head><body><main>
+<header><small>TRACECRAFT &nbsp; / &nbsp; SHOW CONTROL</small><small>OFFLINE REHEARSAL</small></header>
+<h1>Will the next lyric cue pass?</h1>
+<p>Choose Pass or Hold, then send a test cue. Disconnect the status return to see the key turn amber after 2.5 seconds. The route keeps its last setting.</p>
+<section>
+<article><div class="top"><small>01 &nbsp; ROUTE FEEDBACK</small><small id="clock">RECEIVING</small></div>
+<div id="key" role="status" data-status="HOLD"><span class="mono">LYRIC ROUTE</span><strong id="state">HOLD</strong></div>
+<div class="commands"><button id="hold">Hold cues</button><button id="allow">Pass cues</button></div>
+<label><input id="drop" type="checkbox">Disconnect status return</label>
+</article>
+<article><div class="top"><small>02 &nbsp; SIMULATED RECEIVER</small><button id="reset">Reset</button></div>
+<div id="count">00</div><small>CUES DELIVERED</small>
+<button id="cue">Send a test cue <span aria-hidden="true">→</span></button>
+<ol id="events" aria-live="polite"></ol></article>
+</section>
+<footer>Only the local lyric route is represented here. Playback’s MIDI Mute button can have a different state. This page uses synthetic events and has no connection to your equipment.</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+let pass = false, sent = 0, received = 0, confirmed = 'HOLD', last = performance.now();
+function log(what,result) {
+ const row=document.createElement('li');
+ for(const item of [what,result]) { const s=document.createElement('span'); s.textContent=item; row.append(s); }
+ el('events').prepend(row);
+ if(el('events').children.length>5) el('events').lastElementChild.remove();
+}
+function render() {
+ const state = performance.now()-last>=2500 ? 'UNKNOWN' : confirmed;
+ if (el('state').textContent!==state) {
+   el('key').dataset.status=state; el('state').textContent=state;
+ }
+ el('clock').textContent = !el('drop').checked ? 'RECEIVING' : state==='UNKNOWN'?'NO RETURN':'WAITING';
+}
+function report() {
+ if (!el('drop').checked) {confirmed=pass?'PASS':'HOLD'; last=performance.now();}
+ render();
+}
+function command(value){
+ pass=value;
+ log(value?'PASS REQUEST':'HOLD REQUEST',el('drop').checked?'NO REPLY':'CONFIRMED'); report();
+}
+el('hold').onclick=()=>command(false);
+el('allow').onclick=()=>command(true);
+el('cue').onclick=()=>{sent++;if(pass) received++;el('count').textContent=String(received).padStart(2,'0');log('CUE '+String(sent).padStart(2,'0'),pass?'DELIVERED':'HELD');};
+el('drop').onchange=()=>{log('STATUS RETURN',el('drop').checked?'DISCONNECTED':'RESUMED');report();};
+el('reset').onclick=()=>{sent=received=0;el('count').textContent='00';pass=false;el('drop').checked=false;el('events').replaceChildren();log('ROUTE RESET','HOLD');report();};
+log('ROUTE READY','HOLD');
+setInterval(report,1000);setInterval(render,50);
+</script></body></html>

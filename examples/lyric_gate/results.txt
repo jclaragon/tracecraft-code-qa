@@ -1,0 +1,14 @@
+PASS  startup reports HOLD
+PASS  a lyric track cannot open its own route
+PASS  ignore unrelated controls and self-echo
+PASS  duplicate PASS commands stay open
+PASS  command alone leaves lamp unknown
+PASS  feedback expires at 2500 ms
+PASS  poll restores feedback without toggling
+PASS  wrong channel, group, CC and stray release filtered
+PASS  retain velocities and normalize zero velocity to release
+PASS  duplicate HOLD commands stay closed
+PASS  close pairs every held note with exactly one release
+PASS  no replay of suppressed notes or late releases on reopen
+PASS  router restart returns to HOLD
+13 behavior checks and 16256 note / velocity pairs passed.
