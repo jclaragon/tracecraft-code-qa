@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:">
+<title>Circle &amp; plot • Two-point sketch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#15352f;font:16px/1.36 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:24px}header,.bar,.row,.buttons{display:flex;justify-content:space-between;align-items:center;gap:12px}header{margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}h1,h2,p{margin:0}h1{font-size:clamp(22px,3.5vw,30px);letter-spacing:-.05em}h2{font-size:17px}p,small{color:#49625c;font-size:14px}.badge{padding:5px 10px;border:1px solid #bfd3c7;border-radius:16px;font-size:12px;color:#19604c}section{display:grid;grid-template-columns:minmax(0,1fr) 298px;gap:18px;align-items:start}article,aside{background:white;border:1px solid #d6dfda;border-radius:16px;overflow:hidden}.bar,aside{padding:18px}.bar{font-variant-numeric:tabular-nums;flex-wrap:wrap}.bar strong{font-size:15px}.bar span{font-size:14px}.bar:first-child{border-bottom:1px solid #d8e3de}.legend{display:flex;gap:8px;align-items:center}.swatch{height:4px;width:20px;border-radius:3px;background:#195db0}.swatch.orange{background:#c74917}.bar:last-child{border-top:1px solid #d8e3de}canvas{display:block;touch-action:none;width:100%;height:auto;cursor:crosshair}button,select,input,textarea{font:inherit;min-width:0;padding:10px;border-radius:9px;background:white;border:1px solid #b6cac3;color:inherit}button{cursor:pointer}button:hover,select:hover{border-color:#184d41}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #88cfeb}button:disabled{opacity:.55;cursor:default}button[aria-pressed=true]{background:#e2f1e8;border-color:#3e8372;color:#104637;font-weight:650}button.action{width:100%;background:#0e5747;border-color:#0e5747;color:white;font-weight:650;padding:13px}select{width:100%;margin:7px 0 12px}.buttons{gap:6px;margin:10px 0 14px}.buttons button{flex:1;font-size:14px;min-height:44px;padding:6px}.row{gap:8px;font-size:14px;margin:8px 0}.row input{width:100%;padding:9px 6px;font-size:16px;font-variant-numeric:tabular-nums}.row strong{width:22px}.coords{display:grid;grid-template-columns:18px 1fr 1fr;gap:7px;align-items:center}.coords label{display:flex;gap:5px;align-items:center;color:#567168}.coords input{width:100%;padding:8px;color:#15352f}.coords span{font-size:13px}hr{border:0;border-bottom:1px solid #dce6df;margin:15px 0}input[type=checkbox]{accent-color:#0e5747;height:19px;width:19px;margin:0}.check{font-size:14px;display:flex;align-items:center;gap:8px;padding:7px 0}.hint{min-height:43px;font-size:13px;margin-top:9px}.bottom{margin:14px 2px;line-height:1.5}.plain{border:none;padding:5px;background:transparent;color:#216052;text-decoration:underline;font-size:14px}.key{color:#af3b15}.good{color:#195db0}output{font-size:14px;display:block;margin:10px 0 0;min-height:19px;color:#9d3915}.stats{font-weight:600}textarea{width:100%;min-height:80px;resize:vertical}
+@media(max-width:850px){main{max-width:720px;padding:14px}section{grid-template-columns:minmax(0,1fr);gap:12px}.bar{padding:12px}.brand svg{width:38px}.badge{display:none}header{margin:4px 0 15px}.bar span,.bar strong{font-size:13px}aside{padding:16px}.coords input{font-size:16px}.hint{min-height:0}.bar:last-child{gap:5px 10px}}
+</style>
+<main>
+<header><div class="brand"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#10483d"/><circle cx="24" cy="24" r="13" fill="none" stroke="#f9aa67" stroke-width="2.8"/><path d="M5 28Q15 5 25 24T43 23" fill="none" stroke="white" stroke-width="3"/></svg><div><h1>Circle &amp; plot</h1><p>Sketch a circle over a graph.</p></div></div><span class="badge">Works offline</span></header>
+<section>
+<div>
+<article>
+<div class="bar"><strong class="legend good"><i class="swatch"></i><span id="equation"></span></strong><span class="legend key"><i class="swatch orange"></i><span id="description">Diameter AB</span></span></div>
+<canvas id="paper" width="1800" height="1350" aria-label="Graph from x minus six to six. Tap two points or enter coordinates to position a circle."></canvas>
+<div class="bar stats"><span id="center"></span><span id="radius"></span><span id="diameter"></span></div>
+</article>
+<p class="bottom" id="guide">Tap two points on the graph or drag A and B. Each square is one unit. Use the coordinate fields for exact placement.</p>
+</div>
+<aside>
+<div class="row" style="margin:0"><h2>Define the circle</h2><button id="reset" class="plain">Reset</button></div>
+<div class="buttons"><button id="ends" aria-pressed="true">Diameter</button><button id="radial" aria-pressed="false">Center + rim</button></div>
+<div id="coords" class="coords"></div>
+<p id="feedback" class="hint" role="status"></p>
+<hr>
+<label for="curve"><b>Graph</b></label>
+<select id="curve"><option value="wave">y = 2 sin(x)</option><option value="square">y = x² / 4 − 2</option><option value="inverse">y = 2 / x</option><option value="blank">Circle only</option></select>
+<label class="check"><input id="grid" type="checkbox" checked> Grid and axes</label>
+<label class="check"><input id="notes" type="checkbox" checked> Points and guide line</label>
+<label class="check"><input id="clear" type="checkbox" checked> Transparent PNG</label>
+<hr>
+<button id="download" class="action">Save PNG ↓</button>
+<p class="hint">Choose Insert image in your notes app and select the saved PNG. The image is 2400 × 1800 pixels.</p>
+<output id="status" aria-live="polite"></output>
+</aside>
+</section>
+</main>
+<script>
+'use strict'
+const $=s=>document.getElementById(s), paper=$('paper'), pick=$('curve'), fields=[]
+const blue='#195db0',orange='#c74917'
+const round=n=>Math.round(n*1000)/1000, clamp=(v,max)=>Math.max(-max,Math.min(max,v))
+let points=[[-2,1],[3,-1]], mode='ends', next=0, drag=null
+const funcs={wave:x=>2*Math.sin(x),square:x=>x*x/4-2,inverse:x=>2/x}
+const pos=([x,y])=>[600+100*x,450-100*y]
+function shape(){
+ const [[u,v],[x,y]]=points
+ const a=mode==='ends'?(u+x)/2:u, b=mode==='ends'?(v+y)/2:v
+ return {a,b,r:Math.hypot(a-x,b-y)}
+}
+function draw(target,save=false) {
+ const ctx=target.getContext('2d'),scale=target.width/1200
+ const narrow=!save&&paper.clientWidth<500
+ ctx.setTransform(scale,0,0,scale,0,0)
+ ctx.clearRect(0,0,1200,900)
+ if(!save||!$('clear').checked){ctx.fillStyle='#fff';ctx.fillRect(0,0,1200,900)}
+ function line(from,to,color,width=1.5){
+  ctx.beginPath();ctx.moveTo(...from);ctx.lineTo(...to);ctx.lineWidth=narrow?width*1.65:width;ctx.strokeStyle=color;ctx.stroke()
+ }
+ function dot(x,y,r,fill,border,width){
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2)
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(border){ctx.lineWidth=width;ctx.strokeStyle=border;ctx.stroke()}
+ }
+ function label(s,x,y,color,size=22){
+  ctx.font='550 '+(narrow?size*1.7:size)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y)
+ }
+ if($('grid').checked){
+  const dim='#dce6e3',ink='#48635d'
+  for(let x=100;x<1200;x+=100)line([x,0],[x,900],x===600?ink:dim)
+  for(let y=50;y<900;y+=100)line([0,y],[1200,y],y===450?ink:dim)
+  for(let k=-5;k<=5;k++)if(k)label(k,600+100*k,narrow?488:475,ink)
+  for(let k=-4;k<=4;k++)if(k)label(k,narrow?565:576,450-100*k,ink)
+  label('x',1178,narrow?488:475,ink,25);label('y',narrow?635:578,narrow?30:18,ink,25)
+ }
+ const kind=pick.value
+ if(funcs[kind]){
+  ctx.beginPath();let previous=null
+  for(let px=0;px<=2400;px++){
+   const x=(px-1200)/200,y=funcs[kind](x)
+   if(!Number.isFinite(y)||Math.abs(y)>7){previous=null;continue}
+   const xy=pos([x,y])
+   if(previous===null||Math.abs(y-previous)>5)ctx.moveTo(...xy)
+   else ctx.lineTo(...xy)
+   previous=y
+  }
+  ctx.strokeStyle=blue;ctx.lineWidth=narrow?8:5;ctx.lineJoin='round';ctx.stroke()
+ }
+ const {a,b,r}=shape(), [cx,cy]=pos([a,b])
+ if(r>0)dot(cx,cy,r*100,save&&$('clear').checked?null:'rgba(226,107,37,.046)',orange,narrow?8:5)
+ if($('notes').checked){
+  ctx.setLineDash([10,8]);line(pos(points[0]),pos(points[1]),orange,3);ctx.setLineDash([])
+  dot(cx,cy,7,'#fff',orange,4)
+  points.forEach((p,i)=>{
+   const [x,y]=pos(p)
+   dot(x,y,narrow?22:14,orange,'white',narrow?6:4)
+   const d=narrow?47:25
+   const lx=clamp(x-600+(x>cx?d:-d),570)+600,ly=clamp(y-450+(y>cy?d+5:-d-5),415)+450
+   label(i?'B':'A',lx,ly,'#9f3814',28)
+  })
+ }
+}
+function refresh(sync=true){
+ const {a,b,r}=shape()
+ if(sync)fields.forEach((el,i)=>el.value=points[i>>1][i%2])
+ $('ends').setAttribute('aria-pressed',mode==='ends')
+ $('radial').setAttribute('aria-pressed',mode==='radial')
+ $('description').textContent=mode==='ends'?'Diameter AB':'Center A · rim B'
+ $('center').textContent='Center ('+round(a)+', '+round(b)+')'
+ $('radius').textContent='Radius '+round(r)
+ $('diameter').textContent='Diameter '+round(2*r)
+ $('equation').textContent=pick.selectedOptions[0].textContent
+ $('feedback').textContent=next?'Tap to place B.':mode==='ends'?'A and B are the ends of the diameter.':'A is the center. B sits on the circle.'
+ $('status').textContent=r<.001?'Set two distinct points.':(Math.abs(a)+r>6||Math.abs(b)+r>4.5)?'The circle extends past the image edge.':''
+ $('download').disabled=r<.001
+ draw(paper)
+}
+for(const i of [0,1]){
+ const b=document.createElement('strong');b.textContent=i?'B':'A';$('coords').append(b)
+ for(const j of [0,1]){
+  const label=document.createElement('label'),el=document.createElement('input')
+  const max=j?4.5:6;el.type='number';el.step='any';el.min=-max;el.max=max
+  el.setAttribute('aria-label',b.textContent+' '+(j?'y':'x'));label.append(j?'y':'x',el);$('coords').append(label);fields.push(el)
+  el.onchange=()=>{if(Number.isFinite(el.valueAsNumber))points[i][j]=round(clamp(el.valueAsNumber,max));next=0;refresh()}
+ }
+}
+function at(e){
+ const r=paper.getBoundingClientRect()
+ return [round(clamp((e.clientX-r.left)/r.width*12-6,6)),round(clamp(4.5-(e.clientY-r.top)/r.height*9,4.5))]
+}
+paper.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ const p=at(e),d=points.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1]))
+ const idx=d[0]<d[1]?0:1, hit=d[idx]*paper.getBoundingClientRect().width/12<20
+ const slot=hit&&!next?idx:next
+ drag={id:e.pointerId,slot,wasHandle:hit&&!next,origin:p};paper.setPointerCapture(e.pointerId)
+ points[slot]=p;next=1-slot;refresh()
+}
+paper.onpointermove=e=>{if(drag&&drag.id===e.pointerId){
+ const p=at(e)
+ if(drag.wasHandle&&Math.hypot(p[0]-drag.origin[0],p[1]-drag.origin[1])>.05)next=0
+ points[drag.slot]=p;refresh()
+}}
+paper.onlostpointercapture=()=>{drag=null}
+window.addEventListener('resize',()=>draw(paper))
+$('ends').onclick=()=>{mode='ends';next=0;refresh()}
+$('radial').onclick=()=>{mode='radial';next=0;refresh()}
+$('reset').onclick=()=>{mode='ends';next=0;points=[[-2,1],[3,-1]];pick.value='wave'
+ for(const id of ['grid','notes','clear'])$(id).checked=true
+ refresh()}
+for(const id of ['grid','notes','clear','curve'])$(id).onchange=()=>refresh()
+$('download').onclick=()=>{
+ if(shape().r<.001)return
+ const out=document.createElement('canvas');out.width=2400;out.height=1800;draw(out,true)
+ out.toBlob(blob=>{
+  if(!blob){$('status').textContent='Export failed. Try a different browser.';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='circle-plot.png';document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ },'image/png')
+}
+refresh()
+</script>
+</html>
