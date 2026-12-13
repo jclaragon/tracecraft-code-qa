@@ -1,0 +1,27 @@
+{
+  "codec": {
+    "url": "https://github.com/bitfocus/companion/blob/5690120f4a80392e4026041744804d7b54d49311/satellite-protocol/lib/codec.ts",
+    "blob": "912341a3dbcfcf6ed471d982dbde6bee3d565b43",
+    "bytes": 11004
+  },
+  "surface": {
+    "url": "https://github.com/bitfocus/companion/blob/5690120f4a80392e4026041744804d7b54d49311/companion/lib/Surface/IP/Satellite.ts",
+    "blob": "3f8d380cd23518d25a556fc5442370d7d64f3e0e",
+    "bytes": 19125
+  },
+  "service": {
+    "url": "https://github.com/bitfocus/companion/blob/5690120f4a80392e4026041744804d7b54d49311/companion/lib/Service/Satellite/SatelliteApi.ts",
+    "blob": "e2ca03343ee2825ae695ad87f1be3ed322565a53",
+    "bytes": 37827
+  },
+  "protocol": {
+    "url": "https://github.com/justb81/mountain-displaypad-pwa/blob/33ff966bf60ff3cf9a75a152d1865c1842f0269e/src/lib/displaypad/protocol.ts",
+    "blob": "e3c9e7b40329b6821e132806c661c1bae8105912",
+    "bytes": 6852
+  },
+  "image": {
+    "url": "https://github.com/justb81/mountain-displaypad-pwa/blob/33ff966bf60ff3cf9a75a152d1865c1842f0269e/src/lib/displaypad/image.ts",
+    "blob": "7ec81a42dd59d61d1390ab52925f66b7440dbfe8",
+    "bytes": 4586
+  }
+}

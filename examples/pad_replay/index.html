@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>DisplayPad · Companion rehearsal</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#101317;color:#f9f8f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{width:min(940px,94vw);margin:4vh auto 3vh}header,footer,.strip,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{border-bottom:1px solid #373c43;padding-bottom:14px}
+strong,.flag,h2,code,.key b,.key span,output{font:600 12px/1.35 ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.flag{display:flex;gap:8px;align-items:center;color:#afe6c8}.flag:before{content:"";display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.051em;line-height:1.06;margin:27px 0 10px;font-weight:620}p{color:#b9c2c8;margin:5px 0}
+.box{margin-top:24px;padding:clamp(8px,2vw,22px);border:1px solid #454952;border-radius:22px;background:linear-gradient(150deg,#343940,#21262a);box-shadow:0 10px 20px #0005}
+#keys{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(5px,1vw,13px)}
+button{appearance:none;cursor:pointer;font:inherit;background:#272c31;border:1px solid #515863;color:inherit;padding:7px 14px;border-radius:8px}
+button:hover{border-color:#cbeaff}
+button:focus-visible{outline:3px solid #f2b445;outline-offset:2px}
+.key{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5%;background:#12191e;color:#9acbfb;position:relative;padding:1px;border:3px solid #090b0d;box-shadow:0 2px 0 #030406,inset 0 1px 3px #000;border-radius:13px;touch-action:none;user-select:none}
+.key:nth-child(n+7){color:#8addc0}.key:nth-child(6n){color:#ffbd8d}
+.key b{font-size:clamp(8px,1.2vw,13px);opacity:.75}.key span{font-size:clamp(8px,1.35vw,15px)}
+.key i{width:45%;height:36%;display:flex;align-items:center;justify-content:center;gap:9%}
+.key u{width:10%;background:currentColor;border-radius:2px}
+.key.active,.key:active{box-shadow:0 2px 0 #030406,inset 0 0 0 2px currentColor;background:#203a47}
+.key.down{background:#98e8c2;color:#14271f;transform:translateY(2px)}
+.strip{margin:18px 0;flex-wrap:wrap}.row{gap:8px;flex-wrap:wrap}#replay{color:#171b20;background:#f6cf82;border-color:#f6cf82;font-weight:600}
+#console{border-top:1px solid #3a4148;padding:13px 0}
+h2{margin:0;color:#aab6c1}output{color:#8addc0}
+pre{background:#080b0e;color:#ced9dd;padding:13px 14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+code{font-weight:500;line-height:1.7;font-size:clamp(11px,1.4vw,14px)}
+footer{color:#9ca9b2;font-size:13px;flex-wrap:wrap;gap:5px}
+@media(max-width:600px){main{margin-top:18px}.box{margin-top:16px;border-radius:12px}.key{border-radius:7px;border-width:2px}.key i{height:28%}.key span,.key b{letter-spacing:0}.flag,strong,h2,output{font-size:10px}button{font-size:13px;padding:7px 9px}p{font-size:14px}.strip{gap:9px;margin:13px 0}.row{gap:7px}pre{padding:10px}}
+</style>
+<main>
+<header><strong>DISPLAYPAD &nbsp; / &nbsp; 12 KEYS</strong><span class="flag">OFFLINE SIMULATION</span></header>
+<h1>Companion rehearsal</h1>
+<p>Press a key to trace its row and column. Try a reconnect while a key is down.</p>
+<section class="box" aria-label="DisplayPad layout"><div id="keys"></div></section>
+<div class="strip"><div class="row"><button id="replay">Replay reconnect</button><button id="reset">Reset</button></div><output id="status">Ready</output></div>
+<section id="console"><div class="row"><h2>SATELLITE EVENTS</h2><output id="count"></output></div><pre><code id="log" aria-live="polite"></code></pre></section>
+<footer><span>6 × 2 keys &nbsp; / &nbsp; 102 × 102 RGB per key</span><span>Local rehearsal only. No USB or network connection.</span></footer>
+</main>
+<script>
+// Original, offline model. Inputs and outputs are values in memory.
+'use strict';
+const Pad = (() => {
+  const width = 102, count = 12, cols = 6, rgbSize = width * width * 3;
+  const registration = 'ADD-DEVICE DEVICEID=bench12 PRODUCT_NAME="DisplayPad rehearsal" KEYS_TOTAL=12 KEYS_PER_ROW=6 BITMAPS=102 BRIGHTNESS=false\n';
+
+  function address(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= count) throw RangeError('key index');
+    return Math.floor(index / cols) + '/' + (index % cols);
+  }
+  function decode(report) {
+    if (!(report instanceof Uint8Array) || report.length < 48 || report[0] !== 1) throw RangeError('full key-state report required');
+    return (report[42] >>> 1) | ((report[47] & 31) << 7);
+  }
+  function packet(rgb) {
+    if (!(rgb instanceof Uint8Array) || rgb.length !== rgbSize) throw RangeError('expected 102 × 102 raw RGB');
+    const pixels = new Uint8Array(31438);
+    for (let i = 0; i < rgbSize; i += 3) {
+      pixels[i] = rgb[i + 2]; pixels[i + 1] = rgb[i + 1]; pixels[i + 2] = rgb[i];
+    }
+    return pixels;
+  }
+  class Replay {
+    #held = 0;
+    #ready = false;
+    #skip = 0;
+    get ready() { return this.#ready; }
+    drop() {
+      this.#ready = false;
+      this.#held = this.#skip = 0;
+    }
+    // After registration, first read the actual pad. Re-arm a held key only on release.
+    sync(mask) {
+      if (this.ready) throw Error('already synced');
+      checkMask(mask);
+      this.#skip = this.#held = mask;
+      this.#ready = true;
+    }
+    push(mask) {
+      checkMask(mask);
+      if (!this.ready) return [];
+      const changed = (mask ^ this.#held) & ~this.#skip;
+      this.#held = mask;
+      this.#skip &= mask;
+      const messages = [];
+      for (let i = 0; i < count; i++) {
+        if (changed & (1 << i)) {
+          const pressed = Boolean(mask & (1 << i));
+          messages.push('KEY-PRESS DEVICEID=bench12 KEY=' + address(i) + ' PRESSED=' + pressed + '\n');
+        }
+      }
+      return messages;
+    }
+  }
+  function checkMask(mask) {
+    if (!Number.isInteger(mask) || mask < 0 || mask >= (1 << count)) throw RangeError('12 keys only');
+  }
+  return { Replay, address, decode, registration, packet, rgbSize };
+})();
+if (typeof module !== 'undefined') module.exports = Pad;
+
+</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), held=new Map(),sim=new Pad.Replay();
+const names=['WIDE','LEFT','RIGHT','DESK','GUEST','TAKE','MIC 1','MIC 2','CLIP','LOOP','TITLES','OUT'];
+let mask=0,items=[],total=0;
+function draw(m) {
+  [...by('keys').children].forEach((b,i)=>b.classList.toggle('down',Boolean(m&(1<<i))));
+}
+function record(note) {
+  if(note)items.push(note);
+  by('count').textContent=total+' key events';
+  by('log').textContent=items.slice(-6).join('\n');
+}
+function update(m){
+  mask=m;draw(m);
+  for (const msg of sim.push(m)) {total++;record(msg.trimEnd())}
+}
+function key(index,source,on){
+  if(on){
+    if(held.has(source)) return;
+    held.set(source,index);
+    for (const b of by('keys').children) b.classList.remove('active');
+    by('keys').children[index].classList.add('active');
+    by('status').textContent=names[index]+' · '+Pad.address(index);
+  }else if(!held.delete(source))return;
+  update([...held.values()].reduce((bits,n)=>bits|(1<<n),0));
+}
+names.forEach((label,i)=>{
+  const b=document.createElement('button'); b.className='key';b.setAttribute('aria-label',label+' key '+(i+1));
+  const bars=Array.from({length:6},(_,j)=>'<u style="height:'+(22+((i+5)*(j+3)*13%77))+'%"></u>').join('');
+  b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b><i aria-hidden="true">'+bars+'</i><span>'+label+'</span>';
+  b.onpointerdown=e=>{if(e.button!==0)return;b.setPointerCapture(e.pointerId);key(i,e.pointerId,true)};
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>key(i,e.pointerId,false);
+  b.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)key(i,'kbd',true)}};
+  b.onkeyup=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();key(i,'kbd',false)}};
+  b.onblur=()=>key(i,'kbd',false);
+  b.onclick=e=>{if(e.detail===0){key(i,'at',true);key(i,'at',false)}};
+  by('keys').appendChild(b);
+});
+function reset(){
+  held.clear();mask=0;sim.drop();sim.sync(0);items=[];total=0;draw(0);
+  for(const b of by('keys').children)b.classList.remove('active');
+  by('status').textContent='Ready';record(Pad.registration.trimEnd());
+}
+function replay(){
+  reset();key(7,'demo',true);sim.drop();
+  record('Link lost with MIC 2 down.');sim.sync(mask);update(mask);key(7,'demo',false);
+  record('Reconnected. Held key and first release ignored.');key(7,'demo',true);key(7,'demo',false);
+  by('status').textContent='No duplicate press on reconnect';
+}
+addEventListener('blur',()=>{held.clear();update(0)});
+by('replay').onclick=replay;by('reset').onclick=reset;reset();
+</script></html>
