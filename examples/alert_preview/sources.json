@@ -1,0 +1,29 @@
+{
+  "insights": {
+    "repo": "frappe/insights",
+    "path": "insights/insights/doctype/insights_alert/insights_alert.py",
+    "tag": "v3.52.1",
+    "commit": "bae35a929378a6ea4da41c010c2bf7133c503a06",
+    "blob": "92e33d81476e3e51b245bc6991f4fa560a583c66",
+    "bytes": 29481,
+    "url": "https://github.com/frappe/insights/blob/bae35a929378a6ea4da41c010c2bf7133c503a06/insights/insights/doctype/insights_alert/insights_alert.py"
+  },
+  "raven": {
+    "repo": "frappe/raven",
+    "path": "raven/raven_integrations/doctype/raven_incoming_webhook/raven_incoming_webhook.py",
+    "tag": "v3.2.0",
+    "commit": "5a5e4c48e477831d82943ba241e20cc9fb6ce578",
+    "blob": "99b909202c5ae18a312bf626fd3c0f2138f4bae8",
+    "bytes": 2546,
+    "url": "https://github.com/frappe/raven/blob/5a5e4c48e477831d82943ba241e20cc9fb6ce578/raven/raven_integrations/doctype/raven_incoming_webhook/raven_incoming_webhook.py"
+  },
+  "raven_next": {
+    "repo": "frappe/raven",
+    "path": "raven/raven_integrations/doctype/raven_incoming_webhook/raven_incoming_webhook.py",
+    "tag": "develop",
+    "commit": "7a727dd5644e66305d84d080017710f3b24d30b8",
+    "blob": "fe28d53363993717ab7565dc73d961992b103dfb",
+    "bytes": 4701,
+    "url": "https://github.com/frappe/raven/blob/7a727dd5644e66305d84d080017710f3b24d30b8/raven/raven_integrations/doctype/raven_incoming_webhook/raven_incoming_webhook.py"
+  }
+}

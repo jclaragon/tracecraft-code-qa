@@ -1,0 +1,53 @@
+{
+  "method": "Offline function replay, already-rendered input. The transport, receiver responses, clock and Markdown renderer are simulated. No HTTP requests, database or app startup.",
+  "cases": [
+    {
+      "case": "release_plain",
+      "sender_check_passed": true,
+      "content": "**Stock below reorder point**",
+      "replies": [],
+      "outbound_replies": 0
+    },
+    {
+      "case": "release_two_replies",
+      "sender_check_passed": false,
+      "content": "**Stock below reorder point**",
+      "replies": [],
+      "outbound_replies": 2
+    },
+    {
+      "case": "release_combined",
+      "sender_check_passed": true,
+      "content": "**Stock below reorder point**\n\nPuebla · 3 units\n\nLeón · 2 units",
+      "replies": [],
+      "outbound_replies": 0
+    },
+    {
+      "case": "development_plain",
+      "sender_check_passed": true,
+      "content": "**Stock below reorder point**",
+      "replies": [],
+      "outbound_replies": 0
+    },
+    {
+      "case": "development_two_replies",
+      "sender_check_passed": true,
+      "content": "**Stock below reorder point**",
+      "replies": [
+        "Puebla · 3 units",
+        "León · 2 units"
+      ],
+      "outbound_replies": 2
+    },
+    {
+      "case": "control_acknowledge_only_one",
+      "sender_check_passed": false,
+      "content": "**Stock below reorder point**",
+      "replies": [
+        "Puebla · 3 units",
+        "León · 2 units"
+      ],
+      "outbound_replies": 2
+    }
+  ]
+}
