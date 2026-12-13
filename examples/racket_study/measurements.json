@@ -1,0 +1,27 @@
+{
+  "subject": "Ren / original procedural backhand",
+  "durationSeconds": 1.5,
+  "glbVertices": 13989,
+  "skinJoints": 52,
+  "bodyJointsMatched": 24,
+  "clip": "bh",
+  "frameRate": 30,
+  "frameOfContact": 27,
+  "stringCenterMetersYUp": [
+    0.55,
+    0.87,
+    0.75
+  ],
+  "samples": 721,
+  "samplesPerFrameInterval": 16,
+  "maxAnchorErrorMm": {
+    "leftGrip": 0.119289,
+    "rightGrip": 0.0,
+    "leftFoot": 0.016859,
+    "rightFoot": 0.009368
+  },
+  "blenderVersion": "5.2.1 LTS",
+  "blenderFramesChecked": 46,
+  "maxStringCenterDifferenceFromThreeJsMm": 0.000557,
+  "scope": "Grip anchors in handle space and foot joints in world space. These checks do not measure surface intersections or skin quality."
+}
