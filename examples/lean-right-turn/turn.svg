@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-labelledby="title desc">
+  <title id="title">Two steps and a shortcut</title>
+  <desc id="desc">Starting at A, move right 9 and up 12, then left 16 and up 12. The right angle at B makes the two mixed products zero. The two remaining products, 225 and 400, sum to 625.</desc>
+  <defs>
+    <pattern id="grid" width="22" height="22" x="14" y="20" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="1.5" fill="#cbd6db"/>
+    </pattern>
+  </defs>
+  <rect width="860" height="400" rx="18" fill="#f7f9f8"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152e43">
+    <rect x="26" y="26" width="374" height="348" rx="12" fill="url(#grid)"/>
+    <path d="M212 328 L311 196 L135 64 Z" fill="#dce8ef" fill-opacity=".70"/>
+    <path d="M212 328 L135 64" fill="none" stroke="#152e43" stroke-width="4" stroke-dasharray="8 5"/>
+    <path d="M299.6 211.2 L284.4 199.8 L295.8 184.6" stroke="#152e43" stroke-width="2" fill="none"/>
+    <path d="M212 328 L311 196 M250 262 L264 258 L264 272" fill="none" stroke="#006c68" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M311 196 L135 64 M226 142 L219 127 L235 128" fill="none" stroke="#ae411d" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="212" cy="328" r="6"/><circle cx="311" cy="196" r="6"/><circle cx="135" cy="64" r="6"/>
+    <g font-size="17" font-weight="bold">
+      <text x="186" y="359">A (0, 0)</text>
+      <text x="322" y="201">B (9, 12)</text>
+      <text x="87" y="44">C (−7, 24)</text>
+      <text x="275" y="290" fill="#006c68">u  ·  15</text>
+      <text x="238" y="105" fill="#ae411d">v  ·  20</text>
+      <text x="54" y="209">u + v  ·  25</text>
+    </g>
+    <path d="M421 36 V364" stroke="#d1dcdf" stroke-width="2"/>
+    <text x="462" y="64" font-size="23" font-weight="bold">Four dot products</text>
+    <g font-size="18" font-weight="bold" text-anchor="middle">
+      <text x="606" y="111" fill="#006c68">u</text><text x="748" y="111" fill="#ae411d">v</text>
+      <text x="489" y="167" fill="#006c68">u</text><text x="489" y="243" fill="#ae411d">v</text>
+      <rect x="539" y="126" width="134" height="68" rx="9" fill="#006c68"/>
+      <rect x="681" y="126" width="134" height="68" rx="9" fill="#e1e8e8"/>
+      <rect x="539" y="202" width="134" height="68" rx="9" fill="#e1e8e8"/>
+      <rect x="681" y="202" width="134" height="68" rx="9" fill="#ae411d"/>
+      <g font-size="25"><text x="606" y="169" fill="white">225</text><text x="748" y="169">0</text>
+      <text x="606" y="245">0</text><text x="748" y="245" fill="white">400</text></g>
+    </g>
+    <text x="462" y="320" font-size="25" font-weight="bold">225 + 400 = 625</text>
+    <text x="462" y="351" font-size="17">The two zeros come from the right turn.</text>
+  </g>
+</svg>
